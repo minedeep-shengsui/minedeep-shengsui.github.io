@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1—14年级学习资料库 · 改良版</title>
+<style>
+:root{
+  --bg:#0b1020;--panel:#121a33;--panel2:#0f1730;--line:rgba(255,255,255,.1);
+  --text:#eaf0ff;--muted:#9aa8c7;--primary:#6c8cff;--accent:#38d9c4;
+  --orange:#ffb454;--pink:#ff7aa8;--radius:18px;--ok:#3ddc97;--warn:#ff6b6b;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  color:var(--text);background:var(--bg);
+  background-image:
+    radial-gradient(900px 500px at 10% -10%,rgba(108,140,255,.25),transparent 60%),
+    radial-gradient(700px 450px at 95% 0%,rgba(56,217,196,.18),transparent 60%);
+  min-height:100vh;line-height:1.7;
+}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rgba(11,16,32,.75);border-bottom:1px solid var(--line);}
+.navbar{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.5px}
+.logo .mark{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(135deg,var(--primary),var(--accent));color:#06101f;font-weight:900}
+.nav-links{display:flex;gap:6px;flex-wrap:wrap}
+.nav-links a{padding:8px 14px;border-radius:10px;font-size:14px;color:var(--muted);transition:.25s}
+.nav-links a:hover,.nav-links a.active{background:rgba(108,140,255,.18);color:#fff}
+.hero{padding:72px 0 48px;text-align:center;position:relative;overflow:hidden}
+.hero h1{font-size:clamp(28px,4.6vw,52px);line-height:1.2;margin:0 0 16px;background:linear-gradient(120deg,#fff 10%,var(--primary) 45%,var(--accent) 85%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--muted);max-width:680px;margin:0 auto 26px;font-size:16px}
+.badges{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.badge{padding:6px 14px;border-radius:999px;font-size:13px;color:var(--muted);border:1px solid var(--line);background:rgba(255,255,255,.04)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:44px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px;text-align:center}
+.stat b{display:block;font-size:26px;color:#fff}
+.stat span{font-size:13px;color:var(--muted)}
+section{padding:56px 0}
+.section-head{margin-bottom:22px}
+.section-head h2{font-size:24px;margin:0 0 8px}
+.section-head p{margin:0;color:var(--muted);font-size:14px}
+/* 搜索台 */
+.searchbox{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-bottom:18px}
+.search-row{display:flex;gap:10px;flex-wrap:wrap}
+.search-row input{flex:1;min-width:220px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--text);font-family:inherit;font-size:15px;outline:none}
+.search-row input:focus{border-color:var(--primary)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.filter{padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--muted);cursor:pointer;font-size:13px;transition:.25s;font-family:inherit}
+.filter:hover{border-color:var(--primary);color:#fff}
+.filter.active{background:linear-gradient(135deg,var(--primary),var(--accent));color:#06101f;font-weight:700;border-color:transparent}
+.subbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:12px;color:var(--muted)}
+.subbar select{padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font-family:inherit;font-size:12px;outline:none}
+.hint{font-size:12px;color:var(--muted);margin-top:10px;line-height:1.6}
+.hint code{background:rgba(108,140,255,.15);padding:1px 6px;border-radius:5px;color:var(--accent);font-size:12px}
+/* 结果 */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px;position:relative;overflow:hidden;transition:.3s}
+.card::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,var(--primary),var(--accent));transform:scaleX(0);transform-origin:left;transition:.35s}
+.card:hover{transform:translateY(-5px);border-color:rgba(108,140,255,.5);box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.card:hover::before{transform:scaleX(1)}
+.card .meta{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.chip{font-size:11px;padding:3px 9px;border-radius:999px;background:rgba(108,140,255,.16);color:var(--primary);font-weight:600}
+.chip.type{background:rgba(56,217,196,.16);color:var(--accent)}
+.chip.grade{background:rgba(255,180,84,.14);color:var(--orange)}
+.card h3{margin:0 0 10px;font-size:18px}
+.card .body{color:var(--muted);font-size:13.5px;margin:0 0 12px}
+.card .tags{display:flex;gap:6px;flex-wrap:wrap}
+.card .tags span{font-size:11px;color:var(--muted);opacity:.8}
+.result-count{font-size:13px;color:var(--muted);margin:4px 0 14px}
+.result-count b{color:var(--accent)}
+.empty{padding:30px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:var(--radius)}
+/* 时间轴 */
+.timeline{position:relative;padding-left:26px;margin-top:10px}
+.timeline::before{content:"";position:absolute;left:7px;top:0;bottom:0;width:2px;background:linear-gradient(180deg,var(--primary),var(--accent),transparent)}
+.tl-item{position:relative;padding:0 0 22px 0}
+.tl-item::before{content:"";position:absolute;left:-25px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--primary);box-shadow:0 0 0 4px rgba(108,140,255,.18)}
+.tl-item b{display:block;font-size:15px}
+.tl-item span{font-size:13px;color:var(--muted)}
+/* 工具 */
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.tool{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.tool h4{margin:0 0 8px;font-size:16px}
+.tool p{margin:0 0 14px;font-size:13px;color:var(--muted)}
+.tool input,.tool textarea{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--text);font-family:inherit;font-size:14px;margin-bottom:10px;outline:none}
+.tool input:focus,.tool textarea:focus{border-color:var(--primary)}
+.btn{padding:9px 18px;border-radius:10px;border:none;cursor:pointer;font-size:14px;font-weight:700;font-family:inherit;background:linear-gradient(135deg,var(--primary),var(--accent));color:#06101f;transition:.25s}
+.btn:hover{filter:brightness(1.1);transform:translateY(-2px)}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--text);font-weight:500}
+.result-list{list-style:none;padding:0;margin:12px 0 0;font-size:13px;color:var(--muted)}
+.result-list li{padding:6px 0;border-bottom:1px dashed var(--line)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;counter-reset:s}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px;position:relative}
+.step::before{counter-increment:s;content:counter(s);position:absolute;top:-14px;left:20px;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-weight:800;font-size:14px;color:#06101f;background:linear-gradient(135deg,var(--primary),var(--accent))}
+.step h4{margin:10px 0 6px;font-size:15px}
+.step p{margin:0;font-size:13px;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:26px 0;text-align:center;color:var(--muted);font-size:13px;margin-top:20px}
+.mini-delete{float:right;border:0;background:transparent;color:var(--accent);cursor:pointer;font-size:12px}
+.tool textarea{resize:vertical}
+@media(max-width:640px){.stats{grid-template-columns:repeat(2,1fr)}.nav-links{display:none}section{padding:40px 0}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap navbar">
+    <div class="logo"><div class="mark">1</div>1—14年级学习资料库</div>
+    <nav class="nav-links">
+      <a href="#search" class="active">资料检索</a>
+      <a href="#grades">年级重点</a>
+      <a href="#path">进阶路线</a>
+      <a href="#tools">学习工具</a>
+      <a href="#howto">使用方法</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap hero">
+  <h1>1年级—14年级<br>一站式学习资料库</h1>
+  <p>覆盖小学 1—6年级、初中 7—9年级、高中 10—12年级与大学 13—14年级（大一、大二）。改良版内置 BM25 检索引擎，支持中文分词、布尔语法与多维筛选。</p>
+  <div class="badges">
+    <span class="badge">14 个年级</span>
+    <span class="badge">4 个学段</span>
+    <span class="badge">BM25 检索</span>
+    <span class="badge">布尔语法</span>
+  </div>
+  <div class="stats">
+    <div class="stat"><b>14</b><span>年级全覆盖</span></div>
+    <div class="stat"><b>4</b><span>学段划分</span></div>
+    <div class="stat"><b id="statDocs">12</b><span>可检索资料</span></div>
+    <div class="stat"><b>5</b><span>学习工具</span></div>
+  </div>
+</div>
+
+<!-- 检索区 -->
+<section id="search" class="wrap">
+  <div class="section-head">
+    <h2>资料检索</h2>
+    <p>输入关键词即时检索，支持学段/年级/科目/类型筛选与排序。</p>
+  </div>
+  <div class="searchbox">
+    <div class="search-row">
+      <input id="q" placeholder="试试：勾股定理、导数、文言文、浮力、牛顿第二定律…" autocomplete="off">
+      <button class="btn" onclick="doSearch()">搜索</button>
+      <button class="btn ghost" onclick="document.getElementById('q').value='';doSearch()">清空</button>
+    </div>
+    <div class="filters" style="margin-top:12px" id="stageFilters"></div>
+    <div class="subbar">
+      <span>年级</span><select id="fGrade" onchange="doSearch()"></select>
+      <span>科目</span><select id="fSubj" onchange="doSearch()"></select>
+      <span>类型</span><select id="fType" onchange="doSearch()"></select>
+      <span>排序</span>
+      <select id="fSort" onchange="doSearch()">
+        <option value="rel">相关度</option>
+        <option value="new">最新</option>
+        <option value="grade">按年级</option>
+      </select>
+    </div>
+    <div class="hint">
+      语法：<code>"短语"</code> 精确匹配 · <code>-</code> 排除（如 <code>导数 -压轴</code>）· 多词默认 AND · 中文自动二元分词
+    </div>
+  </div>
+  <div class="result-count" id="countBox"></div>
+  <div class="grid" id="resultGrid"></div>
+</section>
+
+<!-- 年级重点 -->
+<section id="grades" class="wrap">
+  <div class="section-head">
+    <h2>各年级学习重点</h2>
+    <p>按学段快速定位对应年级的核心学科与能力重点。</p>
+  </div>
+  <div class="filters" id="gradeFilters">
+    <button class="filter active" data-stage="all">全部</button>
+    <button class="filter" data-stage="primary">小学</button>
+    <button class="filter" data-stage="junior">初中</button>
+    <button class="filter" data-stage="senior">高中</button>
+    <button class="filter" data-stage="college">大学</button>
+  </div>
+  <div class="grid" id="gradeGrid"></div>
+</section>
+
+<!-- 进阶路线 -->
+<section id="path" class="wrap">
+  <div class="section-head">
+    <h2>1—14年级进阶路线</h2>
+    <p>从识字启蒙到专业深入，每个阶段都有清晰的能力主线。</p>
+  </div>
+  <div class="timeline">
+    <div class="tl-item"><b>1—2年级 · 启蒙期</b><span>识字与阅读、口算、拼音书写，建立课堂习惯与学习兴趣。</span></div>
+    <div class="tl-item"><b>3—4年级 · 基础期</b><span>阅读理解和表达、四则运算、英语入门，开始形成学科学习方法。</span></div>
+    <div class="tl-item"><b>5—6年级 · 提升期</b><span>小初衔接、数学思维、英语语法与阅读，自主学习能力初步建立。</span></div>
+    <div class="tl-item"><b>7—9年级 · 系统期</b><span>物理、化学、生物、历史、地理加入，中考体系下知识结构化。</span></div>
+    <div class="tl-item"><b>10—12年级 · 深化期</b><span>高考/学业水平考试方向，理科综合与人文素养并重，生涯规划起步。</span></div>
+    <div class="tl-item"><b>13年级（大一）· 转型期</b><span>高等数学、大学英语、专业导论，适应自主学习和文献阅读。</span></div>
+    <div class="tl-item"><b>14年级（大二）· 专业期</b><span>专业核心课程、编程与实验、竞赛与科研入门，明确方向与就业/升学选择。</span></div>
+  </div>
+</section>
+
+<!-- 工具 -->
+<section id="tools" class="wrap">
+  <div class="section-head">
+    <h2>学习工具箱</h2>
+    <p>资料库配套的小工具，帮助你把资料真正用起来。</p>
+  </div>
+  <div class="tools">
+    <div class="tool">
+      <h4>知识卡片</h4>
+      <p>记录一个知识点，随时回看。</p>
+      <input id="cardTitle" placeholder="知识点标题">
+      <textarea id="cardContent" rows="3" placeholder="简要内容"></textarea>
+      <button class="btn" onclick="addCard()">保存卡片</button>
+      <button class="btn ghost" onclick="clearCards()">清空</button>
+      <ul class="result-list" id="cardList"></ul>
+    </div>
+    <div class="tool">
+      <h4>番茄钟</h4>
+      <p>专注 25 分钟，休息 5 分钟。</p>
+      <div style="font-size:34px;font-weight:800;text-align:center;margin:8px 0 14px;" id="timerDisplay">25:00</div>
+      <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+        <button class="btn" onclick="startTimer()">开始</button>
+        <button class="btn ghost" onclick="pauseTimer()">暂停</button>
+        <button class="btn ghost" onclick="resetTimer()">重置</button>
+      </div>
+    </div>
+    <div class="tool">
+      <h4>添加资料</h4>
+      <p>把自己的资料条目加入列表，刷新后仍保留。</p>
+      <input id="materialTitle" placeholder="资料名称，如：六年级数学错题集">
+      <input id="materialMeta" placeholder="年级 / 学科，如：六年级 · 数学">
+      <textarea id="materialNote" rows="2" placeholder="资料简介或使用说明"></textarea>
+      <button class="btn" onclick="addMaterial()">添加资料</button>
+      <button class="btn ghost" onclick="clearMaterials()">清空资料</button>
+      <ul class="result-list" id="materialList"></ul>
+    </div>
+    <div class="tool">
+      <h4>本周计划</h4>
+      <p>写下本周要完成的资料学习任务。</p>
+      <input id="planInput" placeholder="如：完成大二英语阅读2篇">
+      <button class="btn" onclick="addPlan()">添加到计划</button>
+      <ul class="result-list" id="planList"></ul>
+    </div>
+  </div>
+</section>
+
+<section id="howto" class="wrap">
+  <div class="section-head">
+    <h2>资料库使用四步法</h2>
+    <p>让 1—14年级的学习资料按节奏被消化。</p>
+  </div>
+  <div class="steps">
+    <div class="step"><h4>定位年级</h4><p>先在检索区按学段/年级筛选，或查看"年级重点"了解核心学科。</p></div>
+    <div class="step"><h4>筛选资料</h4><p>用关键词+科目/类型组合检索，优先补齐薄弱环节，不盲目刷量。</p></div>
+    <div class="step"><h4>输出复盘</h4><p>用知识卡片记录要点，每周整理错题和疑问，形成闭环。</p></div>
+    <div class="step"><h4>阶段回顾</h4><p>每学期对照进阶路线，检查是否达到该阶段的能力目标。</p></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">1—14年级学习资料库 · 改良版 · 内置 BM25 检索引擎 · 仅供学习整理使用</div>
+</footer>
+
+<script>
+/* ============ 年级重点数据 ============ */
+const grades=[
+  {g:'1年级',stage:'primary',name:'启蒙起步',items:['语文：拼音、识字、写字、朗读与看图说话','数学：20以内加减法、认识图形与钟表','英语：字母、日常问候与简单单词','习惯：坐姿书写、课堂倾听、整理书包'],tag:'建立学习兴趣，完成从幼儿园到小学的过渡'},
+  {g:'2年级',stage:'primary',name:'基础夯实',items:['语文：词语、句子、看图写话、课外阅读','数学：100以内加减法、乘除法初步、表内乘法','英语：颜色、数字、家庭成员等主题词汇','习惯：按时作业、每日阅读10分钟'],tag:'从会读到爱读，计算准确率是重点'},
+  {g:'3年级',stage:'primary',name:'学科起步',items:['语文：段落阅读、习作入门、古诗积累','数学：多位数乘除、分数初步、应用题','英语：系统字母书写、简单对话','科学：观察记录、简单实验'],tag:'三年级是分水岭，阅读理解开始拉开差距'},
+  {g:'4年级',stage:'primary',name:'能力提升',items:['语文：中心思想、说明文、长篇阅读','数学：四则混合运算、图形与面积、逻辑题','英语：时态入门、阅读理解','科学/道法：实验记录与生活常识'],tag:'重点训练阅读理解和应用题的审题能力'},
+  {g:'5年级',stage:'primary',name:'思维进阶',items:['语文：精读、写作结构、名著阅读','数学：分数小数运算、方程初步、几何','英语：语法体系、听读训练','综合：小初衔接意识启蒙'],tag:'开始建立知识框架，减少机械刷题'},
+  {g:'6年级',stage:'primary',name:'小初衔接',items:['语文：综合阅读、文言文初接触、作文提升','数学：比例、百分数、综合应用','英语：词汇量与阅读强化','衔接：作息与学习方法过渡'],tag:'从小学方法过渡到初中自主学习'},
+  {g:'7年级',stage:'junior',name:'初中适应',items:['语文：现代文阅读、文言基础、作文','数学：有理数、整式、方程与不等式','英语：音标、语法框架、阅读写作','新增：历史、地理、生物、道法'],tag:'适应多学科节奏，建立错题本'},
+  {g:'8年级',stage:'junior',name:'新增物理',items:['语文：议论文阅读、古诗文积累','数学：函数初步、几何证明','英语：时态综合、完形填空','物理：声光热力入门；生物地理复习'],tag:'物理开局决定理科思维基础'},
+  {g:'9年级',stage:'junior',name:'中考冲刺',items:['语文：综合阅读、名著与写作','数学：二次函数、圆、综合压轴','英语：综合运用与写作','物理/化学：实验与计算；政史地整合'],tag:'以中考真题为核心，系统查漏补缺'},
+  {g:'10年级（高一）',stage:'senior',name:'高中起跑',items:['语文：文言文与现代文阅读深化','数学：集合、函数、三角函数','英语：词汇3500起步、长难句','物理/化学/生物：概念体系重建'],tag:'难度陡增，先立体系再冲题量'},
+  {g:'11年级（高二）',stage:'senior',name:'选科分化',items:['语文：综合阅读与作文素材','数学：数列、立体几何、概率统计','英语：阅读与写作强化','选考科目：物理/历史方向深入'],tag:'结合选科与目标院校确定重点'},
+  {g:'12年级（高三）',stage:'senior',name:'高考冲刺',items:['语文：答题规范与作文素材','数学：压轴题与限时训练','英语：真题精做与写作模板','综合：错题回归、模拟考试节奏'],tag:'以真题与错题回归为主，稳定发挥'},
+  {g:'13年级（大一）',stage:'college',name:'大学转型',items:['高等数学/线性代数：概念与证明','大学英语：四六级词汇与听力','专业导论：了解学科方向','通识课：思政、体育、计算机基础'],tag:'从被动听课转向自主规划与文献阅读'},
+  {g:'14年级（大二）',stage:'college',name:'专业深入',items:['专业核心课：数据结构、电路、经济学原理等按专业而定','数学与工具：概率统计、编程与实验','竞赛与科研：学科竞赛、大创项目','英语：四六级/雅思托福备考'],tag:'确定专业方向，积累项目与竞赛经历'}
+];
+
+/* ============ 可检索资料种子（BM25 语料） ============ */
+var SEED=[
+ {id:'m1',title:'勾股定理及其应用',body:'直角三角形两直角边平方和等于斜边平方，a²+b²=c²。常用于求边长、证明垂直、坐标系两点距离。易错点：忽略直角前提与单位换算。',stage:'初中',grade:'8年级',subj:'数学',type:'知识点',tags:['几何','公式'],d_ct:1700000000000},
+ {id:'m2',title:'一元二次方程与判别式',body:'标准形式 ax²+bx+c=0(a≠0)。判别式Δ=b²-4ac，Δ>0两不等实根，Δ=0两相等实根，Δ<0无实根。韦达定理：x1+x2=-b/a，x1·x2=c/a。易错点：忘记a≠0与求根公式符号。',stage:'初中',grade:'9年级',subj:'数学',type:'知识点',tags:['代数','公式','易错'],d_ct:1701000000000},
+ {id:'m3',title:'浮力与阿基米德原理',body:'浸在液体中的物体受到向上的浮力，F浮=ρ液·g·V排。物体沉浮条件：浮力大于重力上浮，等于重力悬浮，小于重力下沉。易错点：V排与V物混淆。',stage:'初中',grade:'8年级',subj:'物理',type:'知识点',tags:['力学','公式'],d_ct:1702000000000},
+ {id:'m4',title:'牛顿第二定律',body:'物体加速度与合外力成正比、与质量成反比，F合=ma，方向与合外力一致。是动力学核心，连接运动学与受力分析。易错点：未做受力分析就套公式。',stage:'高中',grade:'10年级',subj:'物理',type:'知识点',tags:['力学','公式'],d_ct:1703000000000},
+ {id:'m5',title:'化学平衡与勒夏特列原理',body:'可逆反应在一定条件下达到正逆反应速率相等的平衡状态。勒夏特列原理：改变浓度、压强、温度，平衡向减弱该改变的方向移动。易错点：催化剂不影响平衡移动。',stage:'高中',grade:'11年级',subj:'化学',type:'知识点',tags:['反应原理'],d_ct:1704000000000},
+ {id:'m6',title:'导数及其应用',body:'导数刻画函数变化率，f\'(x)=lim(Δx→0)[f(x+Δx)-f(x)]/Δx。用于求切线斜率、单调性、极值与最值。常见函数求导公式与链式法则是重点。压轴题常结合不等式证明。',stage:'高中',grade:'11年级',subj:'数学',type:'知识点',tags:['微积分','压轴'],d_ct:1705000000000},
+ {id:'m7',title:'文言文常见实词与虚词',body:'常见实词一词多义、古今异义、词类活用；虚词之、其、而、以、于的用法是阅读关键。翻译讲究信达雅，注意省略句与倒装句。',stage:'高中',grade:'10年级',subj:'语文',type:'知识点',tags:['文言文','阅读'],d_ct:1706000000000},
+ {id:'m8',title:'英语阅读理解解题技巧',body:'先题干后原文，抓主题句与转折词，细节题回原文定位，主旨题看首尾段。长难句拆解：找主干、拆从句。猜词靠上下文与构词法。',stage:'高中',grade:'11年级',subj:'英语',type:'方法',tags:['阅读','技巧'],d_ct:1707000000000},
+ {id:'m9',title:'二次函数图像与性质',body:'y=ax²+bx+c(a≠0)，图像为抛物线。a决定开口方向，对称轴x=-b/2a，顶点坐标(-b/2a,(4ac-b²)/4a)。与x轴交点个数由Δ决定。中考压轴常考与几何综合。',stage:'初中',grade:'9年级',subj:'数学',type:'知识点',tags:['函数','压轴'],d_ct:1708000000000},
+ {id:'m10',title:'高等数学：极限与连续',body:'极限是微积分基础，ε-δ定义刻画趋近。连续要求极限存在且等于函数值。两个重要极限、等价无穷小替换是求极限常用工具。',stage:'大学',grade:'13大一',subj:'高数',type:'知识点',tags:['微积分','大学'],d_ct:1709000000000},
+ {id:'m11',title:'大学英语四级备考要点',body:'词汇是基础，听力抓关键词与同义替换，阅读重定位与速度，写作背诵模板与高频句型，翻译练长句拆分。真题精做优于题海。',stage:'大学',grade:'13大一',subj:'英语',type:'方法',tags:['四六级','大学'],d_ct:1710000000000},
+ {id:'m12',title:'数据结构：二叉树与遍历',body:'二叉树每个节点最多两个子节点。前序、中序、后序与层序遍历是基础，递归实现简洁。二叉搜索树中序遍历有序。常考重建、最近公共祖先等。',stage:'大学',grade:'14大二',subj:'计算机',type:'知识点',tags:['算法','大学'],d_ct:1711000000000}
+];
+
+/* ============ BM25 检索引擎（同构自 test_engine.js） ============ */
+const STAGES=[{name:'小学',grades:['1年级','2年级','3年级','4年级','5年级','6年级']},
+{name:'初中',grades:['7年级','8年级','9年级']},{name:'高中',grades:['10年级','11年级','12年级']},
+{name:'大学',grades:['13大一','14大二']}];
+const STOP=('的 了 是 在 我 有 和 就 不 人 都 一 一个 上 也 很 到 说 要 去 你 会 着 没有 看 好 自己 这 那 与 及 等 或 为 以 于 而 且 但 则 其 之 此 该 各 每 某 什么 怎么 如何 为什么 哪 谁 吗 呢 吧 啊 呀 the a an is are was were be been being to of in on at for with by from as into about and or but not').split(/\s+/);
+
+let docs=[],idx={},docLen=[],avgLen=0;
+let filt={stage:'',grade:'',subj:'',type:'',sort:'rel'};
+const customKey='studyMaterials';
+
+function tokenize(t){if(!t)return[];t=String(t).toLowerCase();const out=[];let i,c;
+ const m=t.match(/[a-z0-9.+#_-]{2,}/g);if(m)for(i=0;i<m.length;i++)out.push(m[i]);
+ const zh=t.replace(/[a-z0-9.+#_-]{2,}/g,' ').replace(/[^\u4e00-\u9fa5]/g,' ');
+ const parts=zh.split(/\s+/);
+ for(let p=0;p<parts.length;p++){const s=parts[p];if(!s)continue;
+  for(i=0;i<s.length;i++){c=s.charAt(i);if(STOP.indexOf(c)<0)out.push(c);
+   if(i+1<s.length){const bg=c+s.charAt(i+1);if(STOP.indexOf(bg)<0)out.push(bg);}
+   if(i+2<s.length)out.push(s.slice(i,i+3));}}
+ return out;}
+function build(){idx={};docLen=[];let total=0;
+ docs.forEach((d,i)=>{const tf={};const toks=tokenize((d.title+' ').repeat(3)+' '+(d.body||'')+' '+(d.tags||[]).join(' '));
+  toks.forEach(t=>tf[t]=(tf[t]||0)+1);docLen[i]=toks.length||1;total+=docLen[i];
+  for(const k in tf){(idx[k]=idx[k]||{})[i]=tf[k];}});
+ avgLen=total/(docs.length||1);}
+function bm25(terms,N){const S={},k1=1.4,b=0.72;
+ terms.forEach(term=>{const post=idx[term];if(!post)return;let df=0;for(const i in post)df++;
+  let idf=Math.log(1+(N-df+0.5)/(df+0.5));if(idf<=0)idf=0.01;
+  for(const d_ in post){const d=+d_,f=post[d_];
+   S[d]=(S[d]||0)+idf*(f*(k1+1))/(f+k1*(1-b+b*(docLen[d]/avgLen)));}});
+ return S;}
+function parseQ(q){const must=[],phrases=[],not=[];let tmp;
+ const re=/"([^"]+)"/g;while((tmp=re.exec(q)))phrases.push(tmp[1]);
+ q=q.replace(/"[^"]+"/g,' ');
+ q.replace(/\S+/g,w=>{if(w[0]==='-'&&w.length>1)not.push(w.slice(1));else must.push(w);return'';});
+ return{must,phrases,not};}
+function gi(g){const m=/(\d+)/.exec(g||'');return m?+m[1]:99;}
+function passFilter(d){if(filt.stage&&d.stage!==filt.stage)return false;
+ if(filt.grade&&d.grade!==filt.grade)return false;if(filt.subj&&d.subj!==filt.subj)return false;
+ if(filt.type&&d.type!==filt.type)return false;return true;}
+function search(q){const N=docs.length,P=parseQ(q||'');
+ let allTerms=[].concat(P.must);P.phrases.forEach(p=>allTerms=allTerms.concat(tokenize(p)));
+ const terms=[];allTerms.forEach(w=>tokenize(w).forEach(t=>{if(terms.indexOf(t)<0)terms.push(t);}));
+ const S=terms.length?bm25(terms,N):{};const out=[];
+ for(let d=0;d<N;d++){if(!passFilter(docs[d]))continue;let sc=S[d]||0,ok=true;
+  for(const ph of P.phrases){if((docs[d].title+' '+docs[d].body).toLowerCase().indexOf(ph.toLowerCase())<0){ok=false;break;}}
+  if(!ok)continue;
+  for(const n of P.not){const nt=n.toLowerCase();if(nt&&(docs[d].title+' '+docs[d].body+' '+(docs[d].tags||[]).join(' ')+' '+(docs[d].stage||'')+(docs[d].grade||'')+docs[d].subj+docs[d].type).toLowerCase().indexOf(nt)>=0){ok=false;break;}}
+  if(!ok)continue;
+  if(q&&sc<=0)continue;
+  if(docs[d].type==='知识点')sc*=1.06;
+  out.push({i:d,s:sc,d:docs[d].title});}
+ out.sort((a,b)=>{if(filt.sort==='new')return(b.d_ct||0)-(a.d_ct||0);
+  if(filt.sort==='grade')return gi(docs[a.i].grade)-gi(docs[b.i].grade);return b.s-a.s;});
+ return out;}
+
+/* ============ 检索 UI ============ */
+function loadDocs(){
+  const custom=JSON.parse(localStorage.getItem(customKey)||'[]');
+  const mapped=custom.map((x,i)=>({id:'c'+i,title:x.title,body:(x.note||'')+' '+(x.meta||''),
+    stage:x.stage||'',grade:x.grade||'',subj:x.subj||'自定义',type:x.type||'资料',tags:x.tags||['自定义'],d_ct:Date.now()+i}));
+  docs=SEED.concat(mapped);
+  build();
+  document.getElementById('statDocs').textContent=docs.length;
+}
+function initFilters(){
+  const sf=document.getElementById('stageFilters');
+  sf.innerHTML=['all','小学','初中','高中','大学'].map(s=>`<button class="filter${s==='all'?' active':''}" data-s="${s}">${s==='all'?'全部学段':s}</button>`).join('');
+  sf.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{
+    sf.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));b.classList.add('active');
+    filt.stage=b.dataset.s==='all'?'':b.dataset.s;fillSub();doSearch();}));
+  fillSub();
+}
+function fillSub(){
+  const stage=filt.stage;
+  const gradesIn=stage?STAGES.find(s=>s.name===stage).grades:STAGES.flatMap(s=>s.grades);
+  const gSel=document.getElementById('fGrade');
+  gSel.innerHTML='<option value="">全部年级</option>'+gradesIn.map(g=>`<option value="${g}">${g}</option>`).join('');
+  const subjs=[...new Set(docs.filter(d=>!stage||d.stage===stage).map(d=>d.subj))];
+  document.getElementById('fSubj').innerHTML='<option value="">全部科目</option>'+subjs.map(s=>`<option value="${s}">${s}</option>`).join('');
+  const types=[...new Set(docs.map(d=>d.type))];
+  document.getElementById('fType').innerHTML='<option value="">全部类型</option>'+types.map(t=>`<option value="${t}">${t}</option>`).join('');
+}
+function doSearch(){
+  filt.grade=document.getElementById('fGrade').value;
+  filt.subj=document.getElementById('fSubj').value;
+  filt.type=document.getElementById('fType').value;
+  filt.sort=document.getElementById('fSort').value;
+  const q=document.getElementById('q').value.trim();
+  const res=search(q);
+  const grid=document.getElementById('resultGrid');
+  document.getElementById('countBox').innerHTML=q||filt.stage||filt.grade||filt.subj||filt.type
+    ?`找到 <b>${res.length}</b> 条结果${q?`（关键词：${escapeHtml(q)}）`:''}`
+    :`共 <b>${res.length}</b> 条资料`;
+  if(!res.length){grid.innerHTML='<div class="empty">没有匹配的资料，试试更换关键词或放宽筛选</div>';return;}
+  grid.innerHTML=res.map(r=>{const d=docs[r.i];
+    return `<div class="card">
+      <div class="meta">
+        <span class="chip grade">${d.grade||'—'}</span>
+        <span class="chip">${d.stage||'—'}</span>
+        <span class="chip">${d.subj||'—'}</span>
+        <span class="chip type">${d.type||'—'}</span>
+      </div>
+      <h3>${escapeHtml(d.title)}</h3>
+      <p class="body">${escapeHtml((d.body||'').slice(0,90))}${ (d.body||'').length>90?'…':''}</p>
+      <div class="tags">${(d.tags||[]).map(t=>`<span>#${escapeHtml(t)}</span>`).join('')}</div>
+    </div>`;}).join('');
+}
+
+/* ============ 年级重点渲染 ============ */
+function renderGrades(stage='all'){
+  const grid=document.getElementById('gradeGrid');
+  const list=stage==='all'?grades:grades.filter(x=>x.stage===stage);
+  grid.innerHTML=list.map(x=>`
+    <div class="card" data-grade="${x.g}">
+      <div class="meta"><span class="chip grade">${x.g}</span><span class="chip">${x.name}</span></div>
+      <h3>${x.g}学习重点</h3>
+      <ul style="color:var(--muted);font-size:14px;padding-left:18px;margin:0 0 12px">${x.items.map(i=>`<li>${i}</li>`).join('')}</ul>
+      <div class="tagline" style="border-top:1px dashed var(--line);padding-top:12px;color:var(--primary);font-weight:600;font-size:13px">${x.tag}</div>
+    </div>`).join('');
+}
+renderGrades();
+document.querySelectorAll('#gradeFilters .filter').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('#gradeFilters .filter').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');renderGrades(btn.dataset.stage);});
+});
+
+/* ============ 工具 ============ */
+function escapeHtml(v){return String(v).replace(/[&<>'"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[ch]));}
+function addCard(){
+  const t=document.getElementById('cardTitle').value.trim();
+  const c=document.getElementById('cardContent').value.trim();
+  if(!t){alert('请填写知识点标题');return;}
+  const cards=JSON.parse(localStorage.getItem('studyCards')||'[]');
+  cards.push({t,c});localStorage.setItem('studyCards',JSON.stringify(cards));
+  renderCards();document.getElementById('cardTitle').value='';document.getElementById('cardContent').value='';
+}
+function renderCards(){
+  const cards=JSON.parse(localStorage.getItem('studyCards')||'[]');
+  document.getElementById('cardList').innerHTML=cards.length?cards.map((x,i)=>`<li><b>${escapeHtml(x.t)}</b>${x.c?'：'+escapeHtml(x.c):''} <button class="mini-delete" onclick="removeCard(${i})">删</button></li>`).join(''):'<li>暂无卡片</li>';
+}
+function removeCard(i){const c=JSON.parse(localStorage.getItem('studyCards')||'[]');c.splice(i,1);localStorage.setItem('studyCards',JSON.stringify(c));renderCards();}
+function clearCards(){localStorage.removeItem('studyCards');renderCards();}
+
+function addMaterial(){
+  const title=document.getElementById('materialTitle').value.trim();
+  const meta=document.getElementById('materialMeta').value.trim();
+  const note=document.getElementById('materialNote').value.trim();
+  if(!title){alert('请填写资料名称');return;}
+  const parts=meta.split(/[·\/]/).map(s=>s.trim());
+  const items=JSON.parse(localStorage.getItem(customKey)||'[]');
+  items.push({title,meta,
+    grade:parts[0]||'',subj:parts[1]||'自定义',note,stage:'',type:'资料',tags:['自定义']});
+  localStorage.setItem(customKey,JSON.stringify(items));
+  renderMaterials();loadDocs();fillSub();doSearch();
+  ['materialTitle','materialMeta','materialNote'].forEach(id=>document.getElementById(id).value='');
+}
+function renderMaterials(){
+  const items=JSON.parse(localStorage.getItem(customKey)||'[]');
+  document.getElementById('materialList').innerHTML=items.length?items.map((x,i)=>`<li><b>${escapeHtml(x.title)}</b>${x.meta?' · '+escapeHtml(x.meta):''}${x.note?`<br><span>${escapeHtml(x.note)}</span>`:''} <button class="mini-delete" onclick="removeMaterial(${i})">删除</button></li>`).join(''):'<li>暂未添加自定义资料</li>';
+}
+function removeMaterial(i){const it=JSON.parse(localStorage.getItem(customKey)||'[]');it.splice(i,1);localStorage.setItem(customKey,JSON.stringify(it));renderMaterials();loadDocs();fillSub();doSearch();}
+function clearMaterials(){localStorage.removeItem(customKey);renderMaterials();loadDocs();fillSub();doSearch();}
+
+function addPlan(){
+  const v=document.getElementById('planInput').value.trim();
+  if(!v)return;
+  const plans=JSON.parse(localStorage.getItem('studyPlans')||'[]');plans.push(v);localStorage.setItem('studyPlans',JSON.stringify(plans));renderPlans();
+  document.getElementById('planInput').value='';
+}
+function renderPlans(){
+  const plans=JSON.parse(localStorage.getItem('studyPlans')||'[]');
+  document.getElementById('planList').innerHTML=plans.length?plans.map((x,i)=>`<li>${escapeHtml(x)} <button class="mini-delete" onclick="removePlan(${i})">完成</button></li>`).join(''):'<li>暂无计划</li>';
+}
+function removePlan(i){const p=JSON.parse(localStorage.getItem('studyPlans')||'[]');p.splice(i,1);localStorage.setItem('studyPlans',JSON.stringify(p));renderPlans();}
+
+/* 番茄钟 */
+let remain=25*60,timerId=null;
+function fmt(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');}
+function update(){document.getElementById('timerDisplay').textContent=fmt(remain);}
+function startTimer(){if(timerId)return;timerId=setInterval(()=>{if(remain>0){remain--;update();}else{clearInterval(timerId);timerId=null;alert('专注结束，休息一下！');}},1000);}
+function pauseTimer(){clearInterval(timerId);timerId=null;}
+function resetTimer(){pauseTimer();remain=25*60;update();}
+
+/* 初始化 */
+loadDocs();initFilters();doSearch();
+update();renderCards();renderMaterials();renderPlans();
+document.getElementById('q').addEventListener('keydown',e=>{if(e.key==='Enter')doSearch();});
+['cardTitle','planInput','materialTitle','materialMeta'].forEach(id=>document.getElementById(id)?.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();if(id==='cardTitle')addCard();else if(id==='planInput')addPlan();else addMaterial();}}));
+const links=document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll',()=>{let cur='';document.querySelectorAll('section').forEach(s=>{if(window.scrollY>=s.offsetTop-90)cur=s.id;});links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+cur));});
+</script>
+</body>
+</html>
