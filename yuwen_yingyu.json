@@ -1,0 +1,903 @@
+{
+  "version": "1.0",
+  "updatedAt": "2027-01-02",
+  "note": "六年级语文(统编版59条)+英语(闽教版新教材2026秋32条)，不含数学",
+  "items": [
+    {
+      "stage": "六年级",
+      "subject": "语文",
+      "title": "第一单元 山川湖海 · 单元要素 · 阅读：想开去",
+      "points": [
+        "阅读时能从所读的内容想开去：联系自身真实生活经历、闭眼想象文中画面场景。"
+      ],
+      "tip": "想开去三条路径：想到画面、联系生活、联系同类文章。"
+    },
+    {
+      "stage": "六年级",
+      "subject": "语文",
+      "title": "第一单元 山川湖海 · 单元要素 · 习作：变形记",
+      "points": [
+        "发挥想象，把自己变成大自然中的事物，转换视角，把重点经历写详细，融入真实喜怒哀乐。"
+      ],
+      "tip": "重点部分详写，不是全篇平均用力。"
+    },
+    {
+      "stage": "六年级",
+      "subject": "语文",
+      "title": "第一单元 山川湖海 · 草原 · (1) 生字词与易错",
+      "points": [
+        "毯(tǎn)半包围、内部两个火；吟(yín)右为今不带点；襟(jīn)衣字旁；缀(zhuì)、拙(zhuō)、薄(bó)、参差(cēncī)。",
+        "重点词：一碧千里、翠色欲流、襟飘带舞、拘束、羞涩。"
+      ],
+      "tip": "「吟」右是「今」不是「令」；「襟」是衣字旁。"
+    },
+    {
+      "stage": "六年级",
+      "subject": "语文",
+      "title": "第一单元 山川湖海 · 草原 · (2) 写作顺序与场景",
+      "points": [
+        "初入草原（静态风光）→ 途中迎客 → 蒙古包联欢 → 夕阳话别。",
+        "草原特点：辽阔碧绿、空气清新、民风淳朴、热情好客。"
+      ],
+      "tip": "按移步换景记场景，别把「迎客」和「联欢」写反。"
+    },
+    {
+      "stage": "六年级",
+      "subject": "语文",
+      "title": "第一单元 山川湖海 · 草原 · (3) 中心句与主旨",
+      "points": [
+        "中心句：蒙汉情深何忍别，天涯碧草话斜阳。",
+        "主旨：赞美草原风光，歌颂蒙汉两族民族团结情谊。"
+      ],
+      "tip": "「一碧千里，而并不茫茫」在段首统领，常考中心句位置作用。"
+    },
+    {
+      "stage": "六年级",
+      "subject": "语文",
+      "title": "第一单元 山川湖海 · 丁香结 · (1) 作者与描写角度",
+      "points": [
+        "宗璞，当代女作家，代表作《红豆》《紫藤萝瀑布》。",
+        "写三处丁香：城里街旁、城外校园、斗室外；从颜色、形状、气味写：白得潇洒、紫得朦胧、香气幽雅。"
+      ],
+      "tip": "分值常考「颜色·形状·气味」三个角度。"
+    },
+    {
+      "stage": "六年级",
+      "subject": "语文",
+      "title": "第一单元 山川湖海 · 丁香结 · (2) 象征与主旨",
+      "points": [
+        "丁香结象征解不开的愁怨、烦恼与心事。",
+        "由花到理：人生中的问题也是解不完的，不然岂不太平淡无味了吗？"
+      ],
+      "tip": "借物喻理/托物言志，不是单纯写花。"
+    },
+    {
+      "stage": "六年级",
+      "subject": "语文",
+      "title": "第一单元 山川湖海 · 古诗词三首 · (1) 宿建德江",
+      "points": [
+        "[唐]孟浩然：移舟泊烟渚，日暮客愁新。野旷天低树，江清月近人。",
+        "主旨：借旷野孤月抒发羁旅漂泊、思乡之愁。"
+      ],
+      "tip": "「渚」读 zhǔ，水中小块陆地；孟浩然与王维并称「王孟」。"
+    },
+    {
+      "stage": "六年级",
+      "subject": "语文",
+      "title": "第一单元 山川湖海 · 古诗词三首 · (2) 六月二十七日望湖楼醉书",
+      "points": [
+        "[宋]苏轼：黑云翻墨未遮山，白雨跳珠乱入船。卷地风来忽吹散，望湖楼下水如天。",
+        "主旨：西湖夏日骤雨骤晴，动静结合，豁达闲适。"
+      ],
+      "tip": "「翻墨」喻乌云，「跳珠」喻雨点，注意「卷」读 juǎn。"
+    },
+    {
+      "stage": "六年级",
+      "subject": "语文",
+      "title": "第一单元 山川湖海 · 古诗词三首 · (3) 西江月·夜行黄沙道中",
+      "points": [
+        "[宋]辛弃疾：明月别枝惊鹊，清风半夜鸣蝉。稻花香里说丰年，听取蛙声一片。七八个星天外，两三点雨山前。旧时茅店社林边，路转溪桥忽见。",
+        "主旨：乡村夏夜恬静，丰收在望的喜悦。"
+      ],
+      "tip": "「西江月」是词牌名；「见」同「现」，读 xiàn。"
+    },
+    {
+      "stage": "六年级",
+      "subject": "语文",
+      "title": "第一单元 山川湖海 · 语文园地一 · (1) 想开去与地名拼音",
+      "points": [
+        "想开去作用：深化理解、活跃思维、激发创造。",
+        "地名拼音：道路、地名首字母大写，词语分开书写不连写。"
+      ],
+      "tip": "排比句「我是……我是……我是……」也常考仿写。"
+    },
+    {
+      "stage": "六年级",
+      "subject": "语文",
+      "title": "第一单元 山川湖海 · 语文园地一 · (2) 日积月累",
+      "points": [
+        "《江畔独步寻花》[唐]杜甫：黄师塔前江水东，春光懒困倚微风。桃花一簇开无主，可爱深红爱浅红？"
+      ],
+      "tip": "「可爱深红爱浅红」是反问，写闲适赏花之喜。"
+    },
+    {
+      "stage": "六年级",
+      "subject": "语文",
+      "title": "第二单元 革命岁月 · 单元要素 · 阅读与习作",
+      "points": [
+        "了解文章怎样点面结合写场面；尝试用点面结合记一次活动。"
+      ],
+      "tip": "「面」=整体场面，「点」=个别人物细节，先面后点或点面交替。"
+    },
+    {
+      "stage": "六年级",
+      "subject": "语文",
+      "title": "第二单元 革命岁月 · 七律·长征 · (1) 全诗与字词",
+      "points": [
+        "红军不怕远征难，万水千山只等闲。五岭逶迤腾细浪，乌蒙磅礴走泥丸。金沙水拍云崖暖，大渡桥横铁索寒。更喜岷山千里雪，三军过后尽开颜。",
+        "逶迤(wēiyí)、磅礴(pángbó)、岷(mín)山。"
+      ],
+      "tip": "「磅」在「磅礴」读 páng，在「磅秤」读 bàng。"
+    },
+    {
+      "stage": "六年级",
+      "subject": "语文",
+      "title": "第二单元 革命岁月 · 七律·长征 · (2) 画面与主旨",
+      "points": [
+        "五幅画：腾越五岭、疾跨乌蒙、巧渡金沙江、飞夺泸定桥、喜踏岷山雪。",
+        "「暖/寒」对比，夸张+对偶，革命乐观主义与英雄气概。"
+      ],
+      "tip": "「腾细浪」「走泥丸」是缩小题材的夸张，显红军藐视艰难。"
+    },
+    {
+      "stage": "六年级",
+      "subject": "语文",
+      "title": "第二单元 革命岁月 · 狼牙山五壮士 · (1) 脉络",
+      "points": [
+        "接受任务 → 诱敌上山 → 引上绝路 → 顶峰歼敌 → 跳下悬崖。"
+      ],
+      "tip": "五部分别漏「引上绝路」，是情节转折点。"
+    },
+    {
+      "stage": "六年级",
+      "subject": "语文",
+      "title": "第二单元 革命岁月 · 狼牙山五壮士 · (2) 点面结合与形象",
+      "points": [
+        "面：五位壮士群体痛击敌人；点：马宝玉等各人动作神态、砸枪跳崖。",
+        "「像每次发起冲锋一样，第一个纵身跳下深谷」把牺牲当战斗，视死如归。"
+      ],
+      "tip": "常考「屹立」「纵身」表达效果与点面结合作用。"
+    },
+    {
+      "stage": "六年级",
+      "subject": "语文",
+      "title": "第二单元 革命岁月 · 开国大典 · (1) 顺序与场面",
+      "points": [
+        "会前 → 典礼 → 阅兵 → 群众游行 → 结束；1949年10月1日北京天安门。",
+        "重点：升旗鸣炮、宣读公告、阅兵式、群众游行。"
+      ],
+      "tip": "阅兵式先写部队整体（面），再写各方阵（点）。"
+    },
+    {
+      "stage": "六年级",
+      "subject": "语文",
+      "title": "第二单元 革命岁月 · 我的战友邱少云 · (1) 事件与品质",
+      "points": [
+        "抗美援朝潜伏战，燃烧弹引燃身边茅草，为不暴露阵地强忍烈火直至牺牲。",
+        "严守纪律、不怕牺牲、意志如钢、忠于祖国。"
+      ],
+      "tip": "「纹丝不动」用时间之长、姿态之静、声音之无三组细节表现。"
+    },
+    {
+      "stage": "六年级",
+      "subject": "语文",
+      "title": "第二单元 革命岁月 · 语文园地二 · (1) 分号与演讲",
+      "points": [
+        "分号表示并列分句间停顿，比逗号长、比句号短。",
+        "演讲稿：观点明确、条理清晰、语气真挚。"
+      ],
+      "tip": "时间轴顺序：长征1935→狼牙山1941→开国大典1949→邱少云1952。"
+    },
+    {
+      "stage": "六年级",
+      "subject": "语文",
+      "title": "第二单元 革命岁月 · 语文园地二 · (2) 爱国名言",
+      "points": [
+        "志士仁人，无求生以害仁，有杀身以成仁。——《论语》",
+        "捐躯赴国难，视死忽如归。——曹植",
+        "祖宗疆土，当以死守，不可以尺寸与人。——李纲",
+        "位卑未敢忘忧国。——陆游"
+      ],
+      "tip": "四句按「仁·赴难·守土·忧国」记，别混作者。"
+    },
+    {
+      "stage": "六年级",
+      "subject": "语文",
+      "title": "第三单元 有目的地阅读 · 单元要素 · 阅读策略",
+      "points": [
+        "与任务无关内容快速略读；与阅读目标相关段落精读、勾画关键信息。"
+      ],
+      "tip": "小学阅读策略收官：预测→提问→提高速度→有目的地阅读。"
+    },
+    {
+      "stage": "六年级",
+      "subject": "语文",
+      "title": "第三单元 有目的地阅读 · 竹节人 · (1) 三件事",
+      "points": [
+        "做竹节人 → 斗竹节人 → 老师没收后偷偷玩（老师也爱玩）。",
+        "主旨：童年纯真快乐与师生之趣。"
+      ],
+      "tip": "「斗竹节人」写得最详，不同阅读目的选不同读法。"
+    },
+    {
+      "stage": "六年级",
+      "subject": "语文",
+      "title": "第三单元 有目的地阅读 · 宇宙生命之谜 · (1) 生命条件",
+      "points": [
+        "合适温度、必要水分、适当成分大气、足够光和热。"
+      ],
+      "tip": "四个条件缺一不可，据此逐一排除太阳系其他行星。"
+    },
+    {
+      "stage": "六年级",
+      "subject": "语文",
+      "title": "第三单元 有目的地阅读 · 宇宙生命之谜 · (2) 结论与写法",
+      "points": [
+        "地球之外是否有生命至今无答案；先总结条件再逐一排除，火星仅存微弱可能。",
+        "科普说明文，语言严谨条理清晰。"
+      ],
+      "tip": "设问开头「宇宙中，除了地球外……」引出说明。"
+    },
+    {
+      "stage": "六年级",
+      "subject": "语文",
+      "title": "第三单元 有目的地阅读 · 故宫博物院 · (1) 说明顺序与方法",
+      "points": [
+        "空间顺序：中轴线由南向北、由外到内；三大殿太和殿、中和殿、保和殿。",
+        "列数字、作比较；规模宏大、布局统一。"
+      ],
+      "tip": "规划游览路线要提取宫门与宫殿位置，讲解太和殿需精读。"
+    },
+    {
+      "stage": "六年级",
+      "subject": "语文",
+      "title": "第三单元 有目的地阅读 · 语文园地三 · (1) 分点表达与日积月累",
+      "points": [
+        "分点句式「一是…二是…三是…」适合说明类作文。",
+        "《送元二使安西》王维：渭城朝雨浥轻尘，客舍青青柳色新。劝君更尽一杯酒，西出阳关无故人。"
+      ],
+      "tip": "「劝君更尽一杯酒」藏离别不舍，别写成豪迈。"
+    },
+    {
+      "stage": "六年级",
+      "subject": "语文",
+      "title": "第四单元 小说天地 · 单元要素 · 读小说方法",
+      "points": [
+        "关注情节、环境，借助人物语言/动作/心理/环境描写，感受人物形象。"
+      ],
+      "tip": "三路径：关注情节、借环境、把自己想象成文中人物。"
+    },
+    {
+      "stage": "六年级",
+      "subject": "语文",
+      "title": "第四单元 小说天地 · 桥 · (1) 情节与环境",
+      "points": [
+        "山洪暴发 → 老汉指挥撤离 → 先人后己 → 父子双双牺牲。",
+        "环境渲染烘托紧张氛围，结尾点明父子关系震撼人心。"
+      ],
+      "tip": "标题双层：逃生木桥 + 老汉用生命搭的生命之桥。"
+    },
+    {
+      "stage": "六年级",
+      "subject": "语文",
+      "title": "第四单元 小说天地 · 桥 · (2) 老支书形象",
+      "points": [
+        "大公无私、沉着冷静、舍己为人、铁面无私、坚守责任。"
+      ],
+      "tip": "短句、环境描写是微型小说常用笔法。"
+    },
+    {
+      "stage": "六年级",
+      "subject": "语文",
+      "title": "第四单元 小说天地 · 穷人 · (1) 情节与人物",
+      "points": [
+        "桑娜、渔夫家境贫寒，仍主动收养邻居西蒙的两个孤儿。",
+        "勤劳善良、淳朴宽厚、宁可自己吃苦也帮人。"
+      ],
+      "tip": "「忐忑不安」心理描写是高频考点。"
+    },
+    {
+      "stage": "六年级",
+      "subject": "语文",
+      "title": "第四单元 小说天地 · 穷人 · (2) 环境与写法",
+      "points": [
+        "屋外狂风暴雨、屋内干净温暖，对比衬托桑娜勤劳善良。",
+        "心理描写+环境描写细腻，以贫穷衬高尚。"
+      ],
+      "tip": "别只答「善良」，要扣住「贫穷却仍抱回孤儿」的对比。"
+    },
+    {
+      "stage": "六年级",
+      "subject": "语文",
+      "title": "第四单元 小说天地 · 金色的鱼钩 · (1) 故事与标题",
+      "points": [
+        "长征过草地，老班长钓鱼照顾病号，自己啃草根吃鱼骨牺牲。",
+        "「金色」象征老班长金子般闪闪发光的革命品质。"
+      ],
+      "tip": "略读课，抓「鱼钩」线索与牺牲精神即可。"
+    },
+    {
+      "stage": "六年级",
+      "subject": "语文",
+      "title": "第四单元 小说天地 · 语文园地四 · (1) 口语与习作",
+      "points": [
+        "口语《请你支持我》：理由充分、态度诚恳、礼貌得体。",
+        "习作《笔尖流出的故事》：人物鲜明、情节完整、环境贴切。"
+      ],
+      "tip": "快乐读书吧《笑与泪，经历与成长》：读成长类小说。"
+    },
+    {
+      "stage": "六年级",
+      "subject": "语文",
+      "title": "第五单元 习作单元 · 单元要素 · 围绕中心意思写",
+      "points": [
+        "阅读：分清主次，抓中心句理解主旨；习作：围绕一个中心多角度选材，重点段详写。"
+      ],
+      "tip": "本单元不设语文园地，考点落在中心句统摄与材料详略。"
+    },
+    {
+      "stage": "六年级",
+      "subject": "语文",
+      "title": "第五单元 习作单元 · 灯光 · (1) 手法与事件",
+      "points": [
+        "倒叙、首尾呼应；郝副营长为照亮部队道路点燃书本牺牲。",
+        "「灯光」象征光明、希望与先烈牺牲精神。"
+      ],
+      "tip": "别把「灯光」只当实物，要答象征义。"
+    },
+    {
+      "stage": "六年级",
+      "subject": "语文",
+      "title": "第五单元 习作单元 · 盼 · (1) 围绕中心",
+      "points": [
+        "铁凝作品，围绕「盼下雨、盼穿新雨衣」展开。",
+        "动作、语言、心理描写把「盼」写具体；结尾雨点「跳跃」是拟人，烘托喜悦。"
+      ],
+      "tip": "「滴答，滴答滴答……」拟声词增强画面与节奏。"
+    },
+    {
+      "stage": "六年级",
+      "subject": "语文",
+      "title": "第五单元 习作单元 · 习作例文与习作 · (1) 迁移",
+      "points": [
+        "《爸爸的计划》围绕「爱定计划」多件小事；《小站》围绕「小而温馨」写景物。",
+        "习作选一字（甜/乐/泪/暖/盼）为中心，从不同方面或一两件事写清。"
+      ],
+      "tip": "中心词确定后，详略要服务中心，别堆材料。"
+    },
+    {
+      "stage": "六年级",
+      "subject": "语文",
+      "title": "第六单元 人与自然 · 单元要素 · 阅读与习作",
+      "points": [
+        "抓关键句把握主要观点；学写倡议书。"
+      ],
+      "tip": "倡议书要有标题、称呼、正文、署名、日期，格式别漏。"
+    },
+    {
+      "stage": "六年级",
+      "subject": "语文",
+      "title": "第六单元 人与自然 · 只有一个地球 · (1) 特点与观点",
+      "points": [
+        "美丽渺小、资源有限、独一无二、无法移居。",
+        "核心观点：地球是人类唯一家园，珍惜资源、保护环境。"
+      ],
+      "tip": "「必将加速枯竭」的「必将」体现说明文用词准确。"
+    },
+    {
+      "stage": "六年级",
+      "subject": "语文",
+      "title": "第六单元 人与自然 · 只有一个地球 · (2) 说明方法",
+      "points": [
+        "列数字、作比较、打比方（地球比作扁舟）、举例子（矿产资源）。",
+        "「不是……而是……」强调资源形成漫长，为下文铺垫。"
+      ],
+      "tip": "「慷慨」拟人写地球无私；「节制」=限制控制。"
+    },
+    {
+      "stage": "六年级",
+      "subject": "语文",
+      "title": "第六单元 人与自然 · 青山不老 · (1) 内容与标题",
+      "points": [
+        "山野老人数十年植树造林改造荒漠。",
+        "「青山不老」既指青山长青，更指造福后代的精神永不老去。"
+      ],
+      "tip": "环境衬托人物，略读抓标题双关。"
+    },
+    {
+      "stage": "六年级",
+      "subject": "语文",
+      "title": "第六单元 人与自然 · 三黑和土地 · (1) 主旨",
+      "points": [
+        "现代诗歌，写农民三黑重获土地后的喜悦与耕作憧憬。",
+        "表达农民对土地、劳动的热爱与对美好生活的向往。"
+      ],
+      "tip": "语言质朴，情感真挚，注意「三黑」是人物不是颜色。"
+    },
+    {
+      "stage": "六年级",
+      "subject": "语文",
+      "title": "第六单元 人与自然 · 古诗三首 · (1) 浪淘沙(其一)",
+      "points": [
+        "[唐]刘禹锡：九曲黄河万里沙，浪淘风簸自天涯。如今直上银河去，同到牵牛织女家。"
+      ],
+      "tip": "「九曲」虚指多弯，「簸」读 bǒ。"
+    },
+    {
+      "stage": "六年级",
+      "subject": "语文",
+      "title": "第六单元 人与自然 · 古诗三首 · (2) 江南春",
+      "points": [
+        "[唐]杜牧：千里莺啼绿映红，水村山郭酒旗风。南朝四百八十寺，多少楼台烟雨中。"
+      ],
+      "tip": "「四百八十」虚指寺庙多，不是确数。"
+    },
+    {
+      "stage": "六年级",
+      "subject": "语文",
+      "title": "第六单元 人与自然 · 古诗三首 · (3) 书湖阴先生壁",
+      "points": [
+        "[宋]王安石：茅檐长扫净无苔，花木成畦手自栽。一水护田将绿绕，两山排闼送青来。"
+      ],
+      "tip": "「排闼(tà)」=推门，拟人写山水有情。"
+    },
+    {
+      "stage": "六年级",
+      "subject": "语文",
+      "title": "第六单元 人与自然 · 语文园地六 · (1) 理解古诗方法",
+      "points": [
+        "想象画面、了解传统文化知识、结合注释等。"
+      ],
+      "tip": "读「千里莺啼绿映红」想江南春景，助体会诗情。"
+    },
+    {
+      "stage": "六年级",
+      "subject": "语文",
+      "title": "第七单元 科学与思辨 · 单元要素 · 阅读与习作",
+      "points": [
+        "四种概括主要内容：看题目、抓关键句、梳理起因经过结果、合并段意。",
+        "习作：第二人称写《有你，真好》，抒发真情。"
+      ],
+      "tip": "第二人称「你」贯穿全文，别中途切回「他」。"
+    },
+    {
+      "stage": "六年级",
+      "subject": "语文",
+      "title": "第七单元 科学与思辨 · 文言文二则 · (1) 伯牙鼓琴",
+      "points": [
+        "伯牙鼓琴，锺子期听之。善哉乎鼓琴，巍巍乎若太山 / 汤汤乎若流水。子期死，伯牙破琴绝弦，终身不复鼓琴。",
+        "「知音」典故，情谊深厚。"
+      ],
+      "tip": "「汤汤」读 shāng shāng，不读 tāng；「少选」一会儿。"
+    },
+    {
+      "stage": "六年级",
+      "subject": "语文",
+      "title": "第七单元 科学与思辨 · 文言文二则 · (2) 书戴嵩画牛",
+      "points": [
+        "杜处士好书画，戴嵩《斗牛图》被牧童指出「牛斗力在角，尾搐入两股间，今乃掉尾而斗，谬矣」。",
+        "「耕当问奴，织当问婢」：实践出真知，要向内行请教。"
+      ],
+      "tip": "「搐」抽缩，「掉尾」摆动尾巴；别把牧童当「懂画」而答成「懂牛」。"
+    },
+    {
+      "stage": "六年级",
+      "subject": "语文",
+      "title": "第七单元 科学与思辨 · 他们的那时候多有趣啊 · (1) 对比与主旨",
+      "points": [
+        "玛琪发现旧纸质书 → 对比未来机器网课与古代线下课堂 → 怀念老式学校。",
+        "想象科幻，反思教育与阅读温度。"
+      ],
+      "tip": "对比点是「同龄同学一起学」vs「独自在家机器教」。"
+    },
+    {
+      "stage": "六年级",
+      "subject": "语文",
+      "title": "第七单元 科学与思辨 · 语文园地七 · (1) 日积月累",
+      "points": [
+        "科学的存在全靠它的新发现。——李四光"
+      ],
+      "tip": "鼓励持续探索与大胆创新。"
+    },
+    {
+      "stage": "六年级",
+      "subject": "语文",
+      "title": "第八单元 初识鲁迅 · 单元要素 · 阅读与习作",
+      "points": [
+        "借助相关资料理解课文主要内容；选取典型事例写一写好家风。"
+      ],
+      "tip": "时代背景、作者资料要用来解文本，别脱离课文堆背景。"
+    },
+    {
+      "stage": "六年级",
+      "subject": "语文",
+      "title": "第八单元 初识鲁迅 · 少年闰土 · (1) 分层与四事",
+      "points": [
+        "月下刺猹初见 → 闰土讲海边趣事 → 分别，「我」心生羡慕。",
+        "四件趣事：雪地捕鸟、海边拾贝、看瓜刺猹、看跳鱼儿。"
+      ],
+      "tip": "「一望无际、郑重、无穷无尽」重点词；「新鲜—乏味」「自由—拘束」近反义。"
+    },
+    {
+      "stage": "六年级",
+      "subject": "语文",
+      "title": "第八单元 初识鲁迅 · 少年闰土 · (2) 形象",
+      "points": [
+        "闰土：聪明能干、见多识广、活泼勇敢。",
+        "「我」：高墙里的少爷，向往农村广阔天地。"
+      ],
+      "tip": "「他们都和我一样，只看见院子里高墙上的四角的天空」是含义句。"
+    },
+    {
+      "stage": "六年级",
+      "subject": "语文",
+      "title": "第八单元 初识鲁迅 · 好的故事 · (1) 梦境与象征",
+      "points": [
+        "梦境中「美丽、幽雅、有趣」的故事，江南水乡倒影。",
+        "「昏沉的夜」象征旧社会黑暗，好故事象征美好理想。"
+      ],
+      "tip": "鲁迅散文诗，虚实交织，别当单纯写景。"
+    },
+    {
+      "stage": "六年级",
+      "subject": "语文",
+      "title": "第八单元 初识鲁迅 · 我的伯父鲁迅先生 · (1) 五件事与品质",
+      "points": [
+        "谈《水浒传》、笑谈碰壁、救助车夫、关心女佣、伯父逝世。",
+        "「为自己想得少，为别人想得多」；爱憎分明、同情劳动人民。"
+      ],
+      "tip": "「碰壁」暗指受反动派迫害，不是真撞墙。"
+    },
+    {
+      "stage": "六年级",
+      "subject": "语文",
+      "title": "第八单元 初识鲁迅 · 有的人 · (1) 对比与主旨",
+      "points": [
+        "「有的人活着，他已经死了；有的人死了，他还活着。」",
+        "臧克家纪念鲁迅，批判骑在人民头上的，赞颂俯首甘为孺子牛的人。"
+      ],
+      "tip": "每节「有的人……有的人……」对比，背全诗。"
+    },
+    {
+      "stage": "六年级",
+      "subject": "语文",
+      "title": "第八单元 初识鲁迅 · 语文园地八 · (1) 日积月累",
+      "points": [
+        "无情未必真豪杰，怜子如何不丈夫。——鲁迅",
+        "其实地上本没有路，走的人多了，也便成了路。——鲁迅",
+        "我们从古以来，就有埋头苦干的人……这就是中国的脊梁。——鲁迅"
+      ],
+      "tip": "「中国的脊梁」句常考默写与精神概括。"
+    },
+    {
+      "stage": "六年级",
+      "subject": "英语",
+      "title": "Unit 1 Wonderful Sports Events · (1) 招募与报名核心句型",
+      "points": [
+        "Welcome to join our... / Do you want to...? / Can you...? / I want to join the... club.",
+        "volunteer（志愿者）、join（加入）、club（俱乐部）、try out for（参加选拔）"
+      ],
+      "tip": "邀请用 Welcome to join...，表达意愿用 I want to join...，别把 join 和 join in 混用。"
+    },
+    {
+      "stage": "六年级",
+      "subject": "英语",
+      "title": "Unit 1 Wonderful Sports Events · (2) 奥运会相关词汇与表达",
+      "points": [
+        "the Olympic Games / Olympics，host city（主办城市），athlete（运动员），medal（奖牌），gold medal（金牌）",
+        "The Olympic Games take place every four years. / ...was held in..."
+      ],
+      "tip": "Olympic 首字母永远大写；take place 表「举办、举行」，无被动。"
+    },
+    {
+      "stage": "六年级",
+      "subject": "英语",
+      "title": "Unit 1 Wonderful Sports Events · (3) 全民健身日与日期表达",
+      "points": [
+        "National Fitness Day is on August 8. / go hiking / Wuyi Square / National Forest Park",
+        "日期介词用 on：on August 8；时段 from 8:00 a.m. to 11:00 a.m."
+      ],
+      "tip": "具体某一天前用 on，月份前用 in，钟点前用 at。"
+    },
+    {
+      "stage": "六年级",
+      "subject": "英语",
+      "title": "Unit 1 Wonderful Sports Events · (4) 一般过去时在活动描述中的运用",
+      "points": [
+        "We went hiking on National Fitness Day. / The activity lasted three hours.",
+        "动词过去式：go→went，last→lasted，hold→held"
+      ],
+      "tip": "描述已结束的活动用一般过去时，时间状语 on August 8 是明显标志。"
+    },
+    {
+      "stage": "六年级",
+      "subject": "英语",
+      "title": "Unit 1 Wonderful Sports Events · (5) 运动项目与能力问答",
+      "points": [
+        "What can you do? — I can run fast / jump high / play basketball.",
+        "sports event, race, relay race, cheer for..."
+      ],
+      "tip": "can 后接动词原形；为某人加油用 cheer for sb.。"
+    },
+    {
+      "stage": "六年级",
+      "subject": "英语",
+      "title": "Unit 2 Healthy Life · (1) 饮食健康与可数/不可数",
+      "points": [
+        "a lot of / plenty of / some / a little / a few；too much + 不可数，too many + 可数复数",
+        "Keep a balanced diet. / Eat more vegetables and less junk food."
+      ],
+      "tip": "much 配不可数（meat/sugar），many 配可数复数（apples/hamburgers）。"
+    },
+    {
+      "stage": "六年级",
+      "subject": "英语",
+      "title": "Unit 2 Healthy Life · (2) 看病与给建议句型",
+      "points": [
+        "What's wrong with you? — I have a headache / fever / cold.",
+        "You should... / You shouldn't... / You'd better... / Take some medicine and have a rest."
+      ],
+      "tip": "建议类情态动词 should / shouldn't / had better 后全跟动词原形。"
+    },
+    {
+      "stage": "六年级",
+      "subject": "英语",
+      "title": "Unit 2 Healthy Life · (3) 生活习惯频率副词",
+      "points": [
+        "always > usually > often > sometimes > seldom > never",
+        "How often do you...? — Twice a week / Every day."
+      ],
+      "tip": "频率副词放实义动词前、be 动词后；How often 问频率，不是 How long。"
+    },
+    {
+      "stage": "六年级",
+      "subject": "英语",
+      "title": "Unit 2 Healthy Life · (4) 情态动词 should 表建议",
+      "points": [
+        "We should get up early and go to bed early. / We shouldn't stay up late.",
+        "should 无人称变化，否定 shouldn't = should not"
+      ],
+      "tip": "给健康建议默认用 should，语气比 must 委婉。"
+    },
+    {
+      "stage": "六年级",
+      "subject": "英语",
+      "title": "Unit 2 Healthy Life · (5) 保持健康祈使句",
+      "points": [
+        "Do more exercise. / Drink enough water. / Don't eat too much junk food.",
+        "祈使句省略主语 you，肯定用动词原形开头，否定 Don't + 原形"
+      ],
+      "tip": "祈使句别加 please 就当成陈述句，它本来就没主语。"
+    },
+    {
+      "stage": "六年级",
+      "subject": "英语",
+      "title": "Unit 3 Good Manners · (1) 做客与招待用语",
+      "points": [
+        "Make yourself at home. / Take a seat, please. / Have a cup of tea, please. / Welcome to my home!",
+        "My pleasure. / It's our famous tea — Dahongpao tea."
+      ],
+      "tip": "招待客人三连句加 please 才礼貌；回应感谢用 My pleasure，不用 That's right。"
+    },
+    {
+      "stage": "六年级",
+      "subject": "英语",
+      "title": "Unit 3 Good Manners · (2) 房间与待客名词",
+      "points": [
+        "bedroom, living room, cup, seat, manners, pleasure",
+        "clean and tidy / play chess / clear the table / eat up the dishes"
+      ],
+      "tip": "manners 表「礼貌」时恒用复数；tidy 常和 clean 并列。"
+    },
+    {
+      "stage": "六年级",
+      "subject": "英语",
+      "title": "Unit 3 Good Manners · (3) 语音：字母 s 在清辅音后读 /s/",
+      "points": [
+        "desks, stops, its, looks, stamps, lets → /s/",
+        "字母 s 在 /k/ /f/ /t/ 等清辅音后发清辅音 /s/"
+      ],
+      "tip": "对比：dogs /z/、beds /z/ 是浊辅音后，别全读成 /s/。"
+    },
+    {
+      "stage": "六年级",
+      "subject": "英语",
+      "title": "Unit 3 Good Manners · (4) 校园礼仪与公共礼仪",
+      "points": [
+        "Good manners at school: listen carefully, put up your hand, don't run in the halls.",
+        "In public: wait in line, give your seat to the elderly, keep quiet."
+      ],
+      "tip": "「排队」英式 wait in line / 美式 stand in line，闽教版用 wait in line。"
+    },
+    {
+      "stage": "六年级",
+      "subject": "英语",
+      "title": "Unit 3 Good Manners · (5) 餐桌礼仪与委婉表达",
+      "points": [
+        "It's polite to... / It's impolite to... / Would you mind...?",
+        "Help yourself to some fish. / Don't talk with your mouth full."
+      ],
+      "tip": "评价行为用 It's + adj. + to do 结构，形容词用 polite / impolite。"
+    },
+    {
+      "stage": "六年级",
+      "subject": "英语",
+      "title": "Unit 4 Great People · (1) 女性与人物名词不规则复数",
+      "points": [
+        "woman → women；man → men；child → children",
+        "a role model（榜样），brave（勇敢的），wise（有智慧的）"
+      ],
+      "tip": "woman 复数改 a→e 变 women，发音也变，别写 womans。"
+    },
+    {
+      "stage": "六年级",
+      "subject": "英语",
+      "title": "Unit 4 Great People · (2) 介绍敬佩人物的句型",
+      "points": [
+        "Who do you admire? — I admire... because...",
+        "She/He was a great... / She/He invented... / She/He helped many people."
+      ],
+      "tip": "because 后接完整原因句；介绍已故/历史人物用一般过去时。"
+    },
+    {
+      "stage": "六年级",
+      "subject": "英语",
+      "title": "Unit 4 Great People · (3) if 引导条件状语从句",
+      "points": [
+        "If we try our best, we can do great things.",
+        "if 从句用一般现在时，主句用情态动词 can / will"
+      ],
+      "tip": "「主将从现」：if 从句不加 will，别写成 If we will try..."
+    },
+    {
+      "stage": "六年级",
+      "subject": "英语",
+      "title": "Unit 4 Great People · (4) invent 与 discover 辨析",
+      "points": [
+        "invent 发明（原本没有）：invented the telephone / discover 发现（原本存在）：discovered America",
+        "invention（发明物）/ inventor（发明家）"
+      ],
+      "tip": " invent=造出来，discover=找出来，一词之差别用反。"
+    },
+    {
+      "stage": "六年级",
+      "subject": "英语",
+      "title": "Unit 4 Great People · (5) 用 5–6 句口头介绍人物（Review 2 输出）",
+      "points": [
+        "结构：人物—事件—结果—启示",
+        "用一般过去时复述故事，圈出 will / should / have...for 等已学结构"
+      ],
+      "tip": "按「人物→事件→结果→启示」四步说，不容易卡壳。"
+    },
+    {
+      "stage": "六年级",
+      "subject": "英语",
+      "title": "Review 1（Unit 1–2）· 体育与健康话题整合",
+      "points": [
+        "能围绕「参加活动 / 保持健康」问答：What can you do? / What's wrong? / You should...",
+        "复习基数词、日期介词 on/in/at、频率副词、should"
+      ],
+      "tip": "Review 1 把 Unit1 活动与 Unit2 建议串成一段对话来练最有效。"
+    },
+    {
+      "stage": "六年级",
+      "subject": "英语",
+      "title": "Review 2（Unit 3–4）· 礼仪与人物话题整合",
+      "points": [
+        "用 Make yourself at home / It's polite to... 说礼仪；用 I admire... because... 说人物",
+        "复习不规则复数 women/men、if 条件句、invent/discover"
+      ],
+      "tip": "Review 2 故事按「人物—事件—结果—启示」复述，顺带圈已学句型。"
+    },
+    {
+      "stage": "六年级",
+      "subject": "英语",
+      "title": "全册语法 · 一般过去时动词变化速查",
+      "points": [
+        "规则：+ed（lasted, played）；不规则：go→went, hold→held, have→had, do→did",
+        "否定 didn't + 动词原形；疑问 Did + 主语 + 原形"
+      ],
+      "tip": "有了 didn't / Did，后面动词立刻退回原形，别再过去式。"
+    },
+    {
+      "stage": "六年级",
+      "subject": "英语",
+      "title": "全册语法 · 情态动词 can / should / had better 对比",
+      "points": [
+        "can 表能力；should 表建议；had better 表「最好…」（语气更强）",
+        "三者后都接动词原形，无人称和数变化"
+      ],
+      "tip": "can 问能力，should 给建议，别把 Can you...? 当成提建议。"
+    },
+    {
+      "stage": "六年级",
+      "subject": "英语",
+      "title": "全册词汇 · 易混词辨析（一）",
+      "points": [
+        "join / join in；take place / happen；too much / too many",
+        "speak / say / tell / talk 基本分工"
+      ],
+      "tip": "join 加组织，join in 加活动；take place 表按计划举行。"
+    },
+    {
+      "stage": "六年级",
+      "subject": "英语",
+      "title": "全册词汇 · 易混词辨析（二）",
+      "points": [
+        "invent / discover；woman / women；polite / impolite",
+        "lend / borrow；sometimes / sometime / some times"
+      ],
+      "tip": "borrow 是「借入」，lend 是「借出」，方向别反。"
+    },
+    {
+      "stage": "六年级",
+      "subject": "英语",
+      "title": "全册句型 · 建议与评价万能框",
+      "points": [
+        "You should / shouldn't... / You'd better... / It's polite to... / It's important to...",
+        "Why not...? / What about + doing?"
+      ],
+      "tip": "What about 后接动名词 doing，Why not 后接动词原形。"
+    },
+    {
+      "stage": "六年级",
+      "subject": "英语",
+      "title": "全册句型 · 日期、时间与频率问答",
+      "points": [
+        "When is...? — It's on August 8. / What time...? — At 8:00 a.m.",
+        "How often...? — Once / Twice a week."
+      ],
+      "tip": "When 问日期，What time 问钟点，How often 问频率，三问别串。"
+    },
+    {
+      "stage": "六年级",
+      "subject": "英语",
+      "title": "全册阅读 · 海报与表格信息提取",
+      "points": [
+        "海报四要素：Date / From...To / Time / Weather（如 Hiking on National Fitness Day）",
+        "先看题干定位词，再回表格/海报找对应栏"
+      ],
+      "tip": "做海报题先扫小标题（Date/Time），不用通读全文。"
+    },
+    {
+      "stage": "六年级",
+      "subject": "英语",
+      "title": "全册写作 · 活动、建议、人物三类小作文框架",
+      "points": [
+        "活动：When + Where + Who + What + How（一般过去时）",
+        "建议：Problem + should/shouldn't + 祝愿；人物：Who + Event + Result + 启示"
+      ],
+      "tip": "写前先定时态：活动/人物用过去时，建议用一般现在时。"
+    },
+    {
+      "stage": "六年级",
+      "subject": "英语",
+      "title": "全册语音 · 常见字母组合与清浊辅音收尾",
+      "points": [
+        "s 在清辅音后 /s/（desks, looks），在浊辅音/元音后 /z/（dogs, beds）",
+        "ed 结尾：/t/ /d/ /ɪd/ 三种读法"
+      ],
+      "tip": "结尾 -s 和 -ed 的读音看前一个音是清是浊，不单看字母。"
+    },
+    {
+      "stage": "六年级",
+      "subject": "英语",
+      "title": "全册易错 · 中国文化表达（闽教版特色）",
+      "points": [
+        "Dahongpao tea / Mount Wuyi / Wuyi Square / National Fitness Day",
+        "介绍本土事物：It's our famous... / It's from..."
+      ],
+      "tip": "拼音专名首字母大写：Mount Wuyi、Dahongpao，别写 mount wuyi。"
+    }
+  ]
+}
