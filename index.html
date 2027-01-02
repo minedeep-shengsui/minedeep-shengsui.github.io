@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>学习资料库 · 六至八年级语数英（实时同步版）</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+--bg:#f4f6fa;--card:#fff;--ink:#1c2230;--sub:#6b7488;--line:#e6eaf2;
+--brand:#3b6cf6;--brand2:#7c4dff;--ok:#12b76a;--warn:#f79009;--danger:#f04438;
+--yw:#fff3a3;
+}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+background:var(--bg);color:var(--ink);line-height:1.65;padding-bottom:40px}
+/* ===== 顶部 ===== */
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);
+backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hwrap{max-width:820px;margin:0 auto;padding:10px 14px 8px}
+.title-row{display:flex;align-items:center;gap:8px}
+h1{font-size:17px;font-weight:700;letter-spacing:.3px}
+.badge-live{font-size:10px;padding:2px 7px;border-radius:20px;background:rgba(18,183,106,.12);
+color:var(--ok);font-weight:700;border:1px solid rgba(18,183,106,.3);white-space:nowrap}
+.sync-info{font-size:11px;color:var(--sub);margin-top:3px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--ok);flex:none}
+.dot.off{background:#98a2b3}.dot.busy{background:var(--warn);animation:bl 1s infinite}
+@keyframes bl{50%{opacity:.25}}
+.btn-sync{margin-left:auto;font-size:11px;padding:3px 9px;border:1px solid var(--line);
+background:#fff;border-radius:20px;color:var(--brand);font-weight:600;cursor:pointer}
+/* 搜索 */
+.search-box{margin-top:9px;position:relative}
+.search-box input{width:100%;padding:9px 122px 9px 32px;border:1px solid var(--line);
+border-radius:10px;font-size:14px;background:#f8f9fc;outline:none;color:var(--ink)}
+.search-box input:focus{border-color:var(--brand);background:#fff}
+.s-icon{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:#98a2b3;font-size:13px}
+.s-clear{position:absolute;right:72px;top:50%;transform:translateY(-50%);font-size:11px;
+color:var(--sub);background:#eef1f6;border:none;border-radius:6px;padding:3px 7px;cursor:pointer}
+.s-baidu{position:absolute;right:6px;top:50%;transform:translateY(-50%);font-size:11px;
+color:#fff;background:var(--brand);border:none;border-radius:6px;padding:4px 9px;cursor:pointer;font-weight:600}
+/* 筛选 */
+.filters{max-width:820px;margin:0 auto;padding:8px 14px 0}
+.frow{display:flex;gap:6px;overflow-x:auto;padding-bottom:7px;scrollbar-width:none}
+.frow::-webkit-scrollbar{display:none}
+.chip{flex:none;font-size:12px;padding:4px 11px;border-radius:20px;background:#fff;
+border:1px solid var(--line);color:var(--sub);cursor:pointer;white-space:nowrap;transition:.15s}
+.chip.on{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;border-color:transparent;
+box-shadow:0 2px 8px rgba(59,108,246,.28)}
+.tools{max-width:820px;margin:0 auto;padding:6px 14px 0;display:flex;gap:6px;flex-wrap:wrap}
+.tbtn{flex:1;min-width:72px;font-size:11.5px;padding:6px 4px;border:1px solid var(--line);
+background:#fff;border-radius:8px;color:var(--sub);cursor:pointer;text-align:center}
+.tbtn:active{background:#f0f3f9}
+.tbtn.primary{color:var(--brand);border-color:rgba(59,108,246,.35);font-weight:600}
+/* 更新横幅 */
+.newbar{max-width:820px;margin:8px auto 0;padding:8px 12px;background:rgba(18,183,106,.1);
+border:1px solid rgba(18,183,106,.3);border-radius:10px;font-size:12px;color:#0e7a51;
+display:none;align-items:center;gap:8px}
+.newbar button{margin-left:auto;font-size:11px;padding:3px 9px;border:none;border-radius:6px;
+background:var(--ok);color:#fff;font-weight:600;cursor:pointer}
+/* 内容 */
+main{max-width:820px;margin:0 auto;padding:10px 14px}
+.count{font-size:11.5px;color:var(--sub);margin:4px 0 8px}
+.group-title{font-size:13px;font-weight:700;color:var(--sub);margin:14px 0 7px;
+display:flex;align-items:center;gap:7px}
+.group-title::after{content:"";flex:1;height:1px;background:var(--line)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 13px;
+margin-bottom:9px;box-shadow:0 1px 3px rgba(20,30,60,.04);position:relative}
+.card .tags{display:flex;gap:5px;margin-bottom:6px;flex-wrap:wrap;align-items:center}
+.tag{font-size:10px;padding:1.5px 7px;border-radius:5px;font-weight:600}
+.t-stage{background:rgba(124,77,255,.1);color:#6b3bf5}
+.t-sub{background:rgba(59,108,246,.1);color:var(--brand)}
+.t-new{background:var(--danger);color:#fff}
+.t-upd{background:var(--warn);color:#fff}
+h3{font-size:15px;margin-bottom:7px;line-height:1.4}
+.points{list-style:none;padding-left:0}
+.points li{font-size:13px;color:#333d52;padding-left:14px;position:relative;margin-bottom:5px}
+.points li::before{content:"";position:absolute;left:2px;top:8px;width:5px;height:5px;
+border-radius:50%;background:var(--brand);opacity:.55}
+.tip{margin-top:8px;font-size:12px;background:#f3f7ff;border-left:3px solid var(--brand);
+padding:6px 9px;border-radius:0 6px 6px 0;color:#2c4a80}
+.acts{display:flex;gap:6px;margin-top:9px}
+.mini{flex:1;font-size:11px;padding:5px;border:1px solid var(--line);background:#fff;
+border-radius:7px;color:var(--sub);cursor:pointer;text-align:center}
+.mini:active{background:#f0f3f9}
+.mini.danger{color:var(--danger);border-color:rgba(240,68,56,.28)}
+.mini.danger:active{background:#fff1f0}
+mark{background:var(--yw);padding:0 1px;border-radius:2px}
+.empty{text-align:center;padding:40px 10px;color:var(--sub);font-size:13px}
+.empty div{font-size:32px;margin-bottom:8px}
+/* 设置面板 */
+.mask{position:fixed;inset:0;background:rgba(15,20,35,.45);z-index:999;display:none}
+.panel{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:calc(100% - 24px);
+max-width:720px;background:#fff;border-radius:16px;padding:16px;z-index:1000;display:none;
+max-height:88vh;overflow:auto;box-shadow:0 18px 50px rgba(15,23,42,.28)}
+#uploadPanel{max-width:720px;max-height:92vh;overflow:hidden;padding:0;top:16px;left:16px;right:auto;bottom:auto;margin:0;transform:none}
+#uploadPanel .upload-scroll{height:auto;max-height:calc(92vh - 58px);overflow-y:auto;-webkit-overflow-scrolling:touch;padding:16px}
+#uploadPanel .upload-head{position:sticky;top:0;z-index:2;background:#fff;padding:14px 16px 10px;border-bottom:1px solid var(--line)}
+#uploadPanel .upload-head h4{margin:0}
+#uploadPanel .form-label{margin-top:12px}
+#uploadPanel .form-input{margin-bottom:2px}
+#uploadPanel .actions-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+#uploadPanel .actions-row .tbtn{flex:1;min-width:120px;padding:9px 8px}
+#uploadPanel .close-row{margin-top:10px;text-align:center}
+#uploadPanel .close-row .tbtn{max-width:120px}
+.panel h4{font-size:15px;margin-bottom:10px}
+.panel textarea{width:100%;height:96px;border:1px solid var(--line);border-radius:8px;
+padding:8px;font-size:12px;font-family:ui-monospace,Menlo,monospace;outline:none;resize:vertical}
+.panel .hint{font-size:11px;color:var(--sub);margin:8px 0}
+.form-label{display:block;font-size:12px;font-weight:700;color:#344054;margin:10px 0 4px}
+.form-input{width:100%;border:1px solid var(--line);border-radius:8px;padding:9px;font-size:13px;
+background:#f8f9fc;outline:none;color:var(--ink);font-family:inherit}
+.form-input:focus{border-color:var(--brand);background:#fff}
+select.form-input{appearance:none;background-image:linear-gradient(45deg,transparent 50%,#98a2b3 50%),linear-gradient(135deg,#98a2b3 50%,transparent 50%);background-position:calc(100% - 16px) 55%,calc(100% - 11px) 55%;background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+.src-item{font-size:11.5px;padding:7px;border:1px solid var(--line);border-radius:7px;
+margin-bottom:6px;word-break:break-all;display:flex;align-items:center;gap:6px}
+.src-item span{flex:1}
+.src-item b{cursor:pointer;color:var(--danger);font-weight:600}
+.log{font-size:10.5px;color:var(--sub);background:#f7f8fb;border-radius:7px;padding:7px;
+max-height:110px;overflow:auto;font-family:ui-monospace,Menlo,monospace;white-space:pre-wrap;margin-top:8px}
+.toast{position:fixed;left:50%;bottom:22%;transform:translateX(-50%);background:rgba(20,26,40,.9);
+color:#fff;font-size:12.5px;padding:8px 14px;border-radius:20px;z-index:99;opacity:0;
+transition:.25s;pointer-events:none;max-width:80%;text-align:center}
+.toast.show{opacity:1}
+footer{max-width:820px;margin:18px auto 0;padding:0 14px;font-size:10.5px;color:#98a2b3;text-align:center;line-height:1.7}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="hwrap">
+  <div class="title-row">
+   <h1>学习资料库</h1>
+   <span class="badge-live">实时同步</span>
+   <button class="btn-sync" onclick="App.openPanel()">源设置</button>
+  </div>
+  <div class="sync-info">
+   <span class="dot" id="dot"></span>
+   <span id="syncText">资料更新于 --</span>
+   <button class="btn-sync" onclick="App.check(true)">检查更新</button>
+  </div>
+  <div class="search-box">
+   <span class="s-icon">🔍</span>
+   <input id="q" type="search" placeholder="搜知识点 / 要点 / 技巧，回车搜本库…" autocomplete="off">
+   <button class="s-clear" id="clearBtn" style="display:none">清空</button>
+   <button class="s-baidu" id="baiduBtn" type="button" title="新标签页用百度搜同一关键词">百度搜</button>
+  </div>
+ </div>
+</header>
+
+<div class="filters">
+ <div class="frow" id="stageRow"></div>
+ <div class="frow" id="subRow"></div>
+</div>
+
+<div class="tools">
+ <button class="tbtn primary" onclick="App.exportMd()">下载全部(MD)</button>
+ <button class="tbtn" onclick="App.exportTxt()">下载(TXT)</button>
+ <button class="tbtn" onclick="App.copyAll()">复制结果</button>
+ <button class="tbtn primary" onclick="App.openUpload()">添加资料</button>
+ <button class="tbtn" onclick="window.print()">打印</button>
+</div>
+
+
+<div class="newbar" id="newbar">
+ <span>🆕 资料已更新，新增 <b id="newNum">0</b> 条内容</span>
+ <button onclick="App.applyUpdate()">查看</button>
+</div>
+
+<main>
+ <div class="count" id="count"></div>
+ <div id="list"></div>
+</main>
+
+<footer>
+ 数据来源：内置资料 + 云端源同步（多源自动合并，按版本去重）<br>
+ 内容整理自通用教材知识体系，版本差异请以课本为准
+</footer>
+
+<div class="mask" id="mask" onclick="App.closePanel()"></div>
+<div class="panel" id="panel">
+ <h4>📡 云端资料源</h4>
+ <div class="hint">每行一个 JSON 地址。网页打开时自动拉取并合并，缓存 <b id="cacheMin"></b> 分钟。留空则只用内置资料。</div>
+ <div id="srcList"></div>
+ <textarea id="srcInput" placeholder='https://example.com/kp.json'></textarea>
+ <div class="hint">
+  数据格式：<b>{"version":"2026.12.26.1","updatedAt":"2026-12-26","items":[{stage,subject,title,points[],tip}]}</b><br>
+  支持跨域(CORS)的直链，也可用 Gitee/GitHub raw、对象存储、任意静态托管。
+ </div>
+ <div style="display:flex;gap:6px">
+  <button class="tbtn primary" style="flex:1" onclick="App.saveSrc()">保存并立即同步</button>
+  <button class="tbtn" style="flex:1" onclick="App.resetCache()">清缓存重载</button>
+ </div>
+ <div class="log" id="log"></div>
+ <div style="text-align:center;margin-top:10px"><button class="tbtn" style="max-width:100px" onclick="App.closePanel()">关闭</button></div>
+</div>
+
+<div class="mask" id="uploadMask" onclick="App.closeUpload()"></div>
+<div class="panel" id="uploadPanel">
+ <div class="upload-head"><h4>📝 添加资料</h4></div>
+ <div class="upload-scroll">
+ <div class="hint">填写年级、科目、标题和资料内容。资料内容每行一条，提交后会立即显示，并可下载成 extra.json 提交到 GitHub。</div>
+ <label class="form-label">年级</label>
+ <select id="upStage" class="form-input">
+  <option value="六年级">六年级</option>
+  <option value="初一">初一</option>
+  <option value="初二">初二</option>
+ </select>
+ <label class="form-label">科目</label>
+ <select id="upSubject" class="form-input">
+  <option value="语文">语文</option>
+  <option value="数学">数学</option>
+  <option value="英语">英语</option>
+ </select>
+ <label class="form-label">标题</label>
+ <input id="upTitle" class="form-input" type="text" placeholder="例如：分数乘法">
+ <label class="form-label">资料内容</label>
+ <textarea id="upPoints" class="form-input" style="height:130px" placeholder="每行写一条要点，例如：&#10;分数乘整数，分子乘整数，分母不变。&#10;能约分的先约分。"></textarea>
+ <label class="form-label">提示（可选）</label>
+ <textarea id="upTip" class="form-input" style="height:70px" placeholder="写一条易错点或记忆方法，也可以不填"></textarea>
+ <div id="uploadStatus" class="log" style="max-height:120px">还没有提交资料。</div>
+ <div class="actions-row">
+  <button class="tbtn primary" onclick="App.submitUpload()">加入资料</button>
+  <button class="tbtn" onclick="App.downloadUploadJson()">下载 extra.json</button>
+ </div>
+ <div class="close-row"><button class="tbtn" onclick="App.closeUpload()">关闭</button></div>
+ </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ===== 内置数据（离线兜底） ===== */
+const BUILTIN_DATA=[];/*__BUILTIN__*/
+
+const App = (function(){
+const STAGES=["六年级","初一","初二"];
+const SUBJECTS=["语文","数学","英语"];
+const DEF_SOURCES=[
+ "kp.json",
+ "extra.json",
+ "yuwen_yingyu.json"
+];
+const CACHE_KEY="kp_cache_v1", SRC_KEY="kp_sources_v1", META_KEY="kp_meta_v1", UPLOAD_KEY="kp_user_uploads_v1", HIDDEN_KEY="kp_hidden_v1";
+const CACHE_MIN=30;
+let DATA=[], view=[], stage="全部", subject="全部", kw="", pending=null, meta={};
+
+/* ---------- 工具 ---------- */
+function $(id){return document.getElementById(id)}
+function toast(t){const el=$("toast");el.textContent=t;el.classList.add("show");clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove("show"),1800)}
+function log(t){const el=$("log");if(!el)return;const d=new Date();el.textContent+=`[${d.toLocaleTimeString()}] ${t}\n`;el.scrollTop=el.scrollHeight}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function verNum(v){if(!v)return 0;const p=String(v).split(".").map(Number);return (p[0]||0)*1e6+(p[1]||0)*1e3+(p[2]||0)}
+function key(it){return it.stage+"|"+it.subject+"|"+it.title}
+function uid(it){
+ if(it._id)return String(it._id);
+ return "local_"+String(it.stage||"")+"_"+String(it.subject||"")+"_"+String(it.title||"")+"_"+String(it.createdAt||"");
+}
+function getSrcs(){try{const s=JSON.parse(localStorage.getItem(SRC_KEY));if(Array.isArray(s)&&s.length)return s}catch(e){}
+ return localStorage.getItem(SRC_KEY)? [localStorage.getItem(SRC_KEY)] : DEF_SOURCES.slice()}
+function getHidden(){try{const a=JSON.parse(localStorage.getItem(HIDDEN_KEY)||"[]");return Array.isArray(a)?a:[]}catch(e){return[]}}
+function saveHidden(a){localStorage.setItem(HIDDEN_KEY,JSON.stringify(a))}
+function isHidden(it){return getHidden().includes(it._local?uid(it):key(it))}
+function hideItem(it){const k=it._local?uid(it):key(it);const h=getHidden();if(!h.includes(k)){h.push(k);saveHidden(h)}}
+function unhideKey(k){const h=getHidden().filter(x=>x!==k);saveHidden(h)}
+function setDot(c,t){$("dot").className="dot"+(c==="off"?" off":c==="busy"?" busy":"");if(t)$("syncText").textContent=t}
+
+/* ---------- 合并：同 title 取版本高者，标 new/updated ---------- */
+function normalizeItem(it){
+ if(!it||!it.title)return null;
+ const points=Array.isArray(it.points)?it.points.map(p=>String(p).trim()).filter(Boolean):[];
+ if(!points.length)return null;
+ const stage=STAGES.includes(it.stage)?it.stage:"六年级";
+ const subject=SUBJECTS.includes(it.subject)?it.subject:"语文";
+ return {...it,stage,subject,title:String(it.title).trim(),points};
+}
+function merge(all){
+ const map=new Map(), seen=new Set();
+ all.forEach(list=>{
+   const items=Array.isArray(list)?list:(list&&Array.isArray(list.items)?list.items:[]);
+   items.forEach(raw=>{
+   const it=normalizeItem(raw);
+   if(!it)return;
+   const k=it._local ? uid(it) : key(it);
+   const old=map.get(k);
+   if(!old){map.set(k,{...it,_v:it.version||"0"});}
+   else if(verNum(it.version)>verNum(old._v)){map.set(k,{...it,_v:it.version||"0",_upd:true});}
+   seen.add(k);
+   });
+ });
+ const arr=[...map.values()];
+ try{const oldKeys=JSON.parse(localStorage.getItem("kp_keys_v1")||"[]");
+  if(oldKeys.length)arr.forEach(it=>{if(!it._local&&!oldKeys.includes(key(it)))it._new=true});
+  localStorage.setItem("kp_keys_v1",JSON.stringify([...new Set([...oldKeys,...seen])]));
+ }catch(e){}
+ return arr;
+}
+
+/* ---------- 拉取 ---------- */
+async function fetchOne(url){
+ const r=await fetch(url,{cache:"no-store"});
+ if(!r.ok)throw new Error("HTTP "+r.status);
+ const j=await r.json();
+ if(!Array.isArray(j.items))throw new Error("缺少 items 数组");
+ return j;
+}
+async function pull(verbose){
+ const srcs=getSrcs(); setDot("busy","正在同步…");
+ if(verbose)log("开始同步 "+srcs.length+" 个源");
+ const res=await Promise.allSettled(srcs.map(u=>fetchOne(u)));
+ let ok=0,all=[],ver="";
+ res.forEach((r,i)=>{
+  if(r.status==="fulfilled"){ok++;all.push(r.value.items);
+   if(verNum(r.value.version)>verNum(ver))ver=r.value.version||"";
+   if(verbose)log("✓ "+srcs[i]+" → "+(r.value.items.length)+" 条  v"+(r.value.version||"-"));
+  }else{ if(verbose)log("✗ "+srcs[i]+" → "+r.reason.message); }
+ });
+ const localItems=getUploads().map(it=>({...it,_local:true}));
+ const items=merge([...all,localItems]);
+ const now=new Date().toISOString();
+ const cache={items,version:ver,updatedAt:now,srcs};
+ localStorage.setItem(CACHE_KEY,JSON.stringify(cache));
+ meta={version:ver,updatedAt:now};
+ if(ok===0)setDot("off","离线模式：使用本地资料");
+ else setDot("",fmtDate(now)+(ver?"  ·  v"+ver:"")+"  ·  "+items.length+" 条");
+ if(verbose)toast(`同步完成：${items.length} 条（成功 ${ok}/${srcs.length} 源）`);
+ return items;
+}
+function fmtDate(iso){
+ try{const d=new Date(iso);const p=n=>String(n).padStart(2,"0");
+  return `资料更新于 ${d.getMonth()+1}月${d.getDate()}日 ${p(d.getHours())}:${p(d.getMinutes())}`}catch(e){return "资料更新于 --"}
+}
+async function load(){
+ const local=getUploads().map(it=>({...it,_local:true}));
+ const c=localStorage.getItem(CACHE_KEY);
+ if(c){try{const j=JSON.parse(c);
+   const age=(Date.now()-new Date(j.updatedAt).getTime())/6e4;
+   if(age<CACHE_MIN){DATA=merge([...(Array.isArray(j.items)?j.items:[]).filter(x=>!x._local),...local]);meta=j;setDot("",fmtDate(j.updatedAt)+(j.version?"  ·  v"+j.version:"")+"  ·  "+DATA.length+" 条");
+     render();return;}
+ }catch(e){}}
+ try{
+   DATA=await pull(false);
+ }catch(e){
+   DATA=merge([...(BUILTIN_DATA||[]),...local]);
+   setDot("off","离线模式：使用内置资料");
+   log("拉取失败，用内置数据："+e.message);
+ }
+ render();
+}
+function refreshLocal(){
+ const local=getUploads().map(it=>({...it,_local:true}));
+ DATA=merge([...DATA.filter(x=>!x._local),...local]);
+ buildChips();
+ render();
+}
+async function check(manual){
+ try{const before=JSON.stringify(DATA.map(key).sort());
+  DATA=await pull(manual||true);
+  const after=DATA.map(key);
+  const added=after.filter(k=>!before.includes(k));
+  if(added.length&&before.length){$("newNum").textContent=added.length;$("newbar").style.display="flex";}
+  else if(manual){toast("已是最新，无新增内容")}
+  render();
+ }catch(e){if(manual){toast("同步失败："+e.message);log(e.message);setDot("off","同步失败")}}
+}
+function applyUpdate(){$("newbar").style.display="none";render();toast("已显示最新内容")}
+
+/* ---------- 渲染 ---------- */
+function hl(s){
+ if(!kw)return esc(s);
+ const t=esc(s),k=kw.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+ return t.replace(new RegExp(k,"gi"),m=>"<mark>"+m+"</mark>");
+}
+function match(it){
+ if(isHidden(it))return false;
+ if(stage!=="全部"&&it.stage!==stage)return false;
+ if(subject!=="全部"&&it.subject!==subject)return false;
+ if(!kw)return true;
+ const s=(it.title+" "+it.points.join(" ")+" "+(it.tip||"")).toLowerCase();
+ return kw.toLowerCase().split(/\s+/).every(w=>s.includes(w));
+}
+function render(){
+ view=DATA.filter(match);
+ $("count").textContent=`共 ${DATA.length} 条知识点，当前显示 ${view.length} 条`+(kw?`（搜索「${esc(kw)}」）`:"");
+ const box=$("list");
+ if(!view.length){box.innerHTML='<div class="empty"><div>📭</div>本库没有「'+esc(kw||"匹配")+'」<br>试试换个关键词，或 <button class="mini" onclick="App.baiduSearch()">去百度搜一下 →</button></div>';return}
+ let h="";
+ STAGES.forEach(st=>{
+  const rows=view.filter(it=>it.stage===st); if(!rows.length)return;
+  h+=`<div class="group-title">${st} · ${rows.length}条</div>`;
+  SUBJECTS.forEach(sj=>{
+   const r2=rows.filter(it=>it.subject===sj); if(!r2.length)return;
+   h+=r2.map(it=>`
+    <div class="card">
+     <div class="tags">
+      <span class="tag t-stage">${it.stage}</span>
+      <span class="tag t-sub">${it.subject}</span>
+      ${it._new?'<span class="tag t-new">NEW</span>':""}
+      ${it._upd?'<span class="tag t-upd">已更新</span>':""}
+     </div>
+     <h3>${hl(it.title)}</h3>
+     <ul class="points">${it.points.map(p=>`<li>${hl(p)}</li>`).join("")}</ul>
+     ${it.tip?`<div class="tip">💡 ${hl(it.tip)}</div>`:""}
+     <div class="acts">
+      <button class="mini" onclick="App.downOne('${esc(uid(it)).replace(/'/g,"")}')">下载</button>
+      <button class="mini" onclick="App.copyOne('${esc(uid(it)).replace(/'/g,"")}')">复制</button>
+      <button class="mini danger" data-delete-id="${esc(uid(it))}">${it._local ? "删除" : "隐藏"}</button>
+     </div>
+    </div>`).join("");
+  });
+ });
+ box.innerHTML=h;
+}
+function buildChips(){
+ $("stageRow").innerHTML=["全部",...STAGES].map(s=>`<span class="chip${s===stage?" on":""}" onclick="App.setStage('${s}')">${s}</span>`).join("");
+ $("subRow").innerHTML=["全部",...SUBJECTS].map(s=>`<span class="chip${s===subject?" on":""}" onclick="App.setSub('${s}')">${s}</span>`).join("");
+}
+function setStage(s){stage=s;buildChips();render()}
+function setSub(s){subject=s;buildChips();render()}
+
+/* ---------- 导出 ---------- */
+function plain(it){return `【${it.stage}·${it.subject}】${it.title}\n`+it.points.map((p,i)=>`${i+1}. ${p}`).join("\n")+(it.tip?`\n💡 技巧：${it.tip}`:"")}
+function dl(name,txt,mime){
+ const b=new Blob([txt],{type:mime||"text/plain;charset=utf-8"});
+ const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=name;
+ document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},300);
+ toast("已下载 "+name);
+}
+function findItem(id){return DATA.find(i=>uid(i)===id)}
+function downOne(id){const it=findItem(id);if(it)dl(`${it.stage}_${it.subject}_${it.title}.txt`,plain(it))}
+function copyOne(id){const it=findItem(id);if(it)cp(plain(it))}
+function cp(txt){
+ if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(txt).then(()=>toast("已复制")).catch(()=>fb())}else fb();
+ function fb(){const t=document.createElement("textarea");t.value=txt;document.body.appendChild(t);t.select();try{document.execCommand("copy");toast("已复制")}catch(e){toast("复制失败")}t.remove()}
+}
+function head(){return `学习资料库 · 六年级—初二 语数英\n资料版本：${meta.version||"-"}　更新时间：${meta.updatedAt?new Date(meta.updatedAt).toLocaleString():"-"}\n导出时间：${new Date().toLocaleString()}\n共 ${view.length} 条\n${"=".repeat(42)}\n\n`}
+function exportMd(){let s=`# 学习资料库（六年级—初二 语数英）\n\n> 资料版本：${meta.version||"-"}　更新：${meta.updatedAt?new Date(meta.updatedAt).toLocaleDateString():"-"}\n> 导出：${new Date().toLocaleString()}　筛选：${stage}/${subject}${kw?"　关键词："+kw:""}\n\n`;
+ STAGES.forEach(st=>{const r=view.filter(i=>i.stage===st);if(!r.length)return;s+=`\n## ${st}\n`;
+  SUBJECTS.forEach(sj=>{const r2=r.filter(i=>i.subject===sj);if(!r2.length)return;s+=`\n### ${sj}\n`;
+   r2.forEach(it=>{s+=`\n#### ${it.title}\n`+it.points.map(p=>`- ${p}`).join("\n")+(it.tip?`\n\n> 💡 ${it.tip}`:"")+"\n"});});});
+ dl(`学习资料_${stage}_${subject}_${new Date().toISOString().slice(0,10)}.md`,s,"text/markdown;charset=utf-8");
+}
+function exportTxt(){dl(`学习资料_${stage}_${subject}_${new Date().toISOString().slice(0,10)}.txt`,head()+view.map(plain).join("\n\n"+"-".repeat(36)+"\n\n"))}
+function copyAll(){cp(head()+view.map(plain).join("\n\n"+"-".repeat(36)+"\n\n"))}
+
+/* ---------- 设置面板 ---------- */
+function openPanel(){
+ $("srcInput").value=getSrcs().join("\n");$("cacheMin").textContent=CACHE_MIN;
+ const cur=localStorage.getItem(CACHE_KEY);
+ $("srcList").innerHTML=getSrcs().map((u,i)=>`<div class="src-item"><span>${esc(u)}</span><b onclick="App.delSrc(${i})">删</b></div>`).join("");
+ if(cur){try{const j=JSON.parse(cur);log(`缓存：${j.items.length} 条，版本 ${j.version||"-"}，更新于 ${new Date(j.updatedAt).toLocaleString()}`)}catch(e){}}
+ $("mask").style.display="block";$("panel").style.display="block";
+}
+function closePanel(){$("mask").style.display="none";$("panel").style.display="none";document.body.style.overflow=""}
+function saveSrc(){
+ const arr=$("srcInput").value.split(/[\n,]+/).map(s=>s.trim()).filter(Boolean);
+ if(!arr.length){toast("至少填一个地址");return}
+ localStorage.setItem(SRC_KEY,JSON.stringify(arr));
+ closePanel();toast("已保存，正在同步…");check(true);
+}
+function delSrc(i){const arr=getSrcs();arr.splice(i,1);localStorage.setItem(SRC_KEY,JSON.stringify(arr));openPanel()}
+function resetCache(){localStorage.removeItem(CACHE_KEY);localStorage.removeItem("kp_keys_v1");localStorage.removeItem(HIDDEN_KEY);toast("缓存与隐藏列表已清，重新加载");closePanel();load()}
+
+/* ---------- 表单上传资料 ---------- */
+function getUploads(){
+ try{
+  const a=JSON.parse(localStorage.getItem(UPLOAD_KEY)||"[]");
+  if(!Array.isArray(a))return [];
+  let changed=false;
+  a.forEach(x=>{
+   if(!x._id){
+    x._id=uid(x);
+    changed=true;
+   }
+  });
+  if(changed)localStorage.setItem(UPLOAD_KEY,JSON.stringify(a));
+  return a;
+ }catch(e){return[]}
+}
+function saveUploads(a){localStorage.setItem(UPLOAD_KEY,JSON.stringify(a))}
+function openUpload(){
+ $("uploadStatus").textContent="已保存的本地资料："+getUploads().length+" 条。提交后会先显示在当前页面，下载 extra.json 后再上传到 GitHub。";
+ $("uploadMask").style.display="block";$("uploadPanel").style.display="block";
+ const scroller=$("uploadPanel").querySelector(".upload-scroll");
+ if(scroller)scroller.scrollTop=0;
+ document.body.style.overflow="hidden";
+ setTimeout(()=>$("upStage").focus(),80);
+}
+function closeUpload(){$("uploadMask").style.display="none";$("uploadPanel").style.display="none";document.body.style.overflow=""}
+function submitUpload(){
+ const stage=$("upStage").value,subject=$("upSubject").value,title=$("upTitle").value.trim();
+ const points=$("upPoints").value.split(/\n+/).map(s=>s.trim()).filter(Boolean);
+ const tip=$("upTip").value.trim();
+ if(!STAGES.includes(stage)){toast("请选择年级");return}
+ if(!SUBJECTS.includes(subject)){toast("请选择科目");return}
+ if(!title){toast("请填写标题");return}
+ if(!points.length){toast("请填写资料内容");return}
+ const now=Date.now();
+ const item={
+  _id:"local_"+now.toString(36)+"_"+Math.random().toString(36).slice(2,8),
+  createdAt:now,
+  stage,subject,title,points,
+  ...(tip?{tip}:{}),
+  _local:true
+ };
+ const all=getUploads();
+ const oldIndex=all.findIndex(x=>x.stage===stage&&x.subject===subject&&x.title===title);
+ if(oldIndex>=0){
+  item._id=all[oldIndex]._id||item._id;
+  item.createdAt=all[oldIndex].createdAt||now;
+  all[oldIndex]=item;
+  $("uploadStatus").textContent="已更新同名资料："+title;
+ }else{
+  all.push(item);
+  $("uploadStatus").textContent="已加入资料："+title;
+ }
+ saveUploads(all);
+ refreshLocal();
+ toast("已加入当前页面");
+ $("upTitle").value="";$("upPoints").value="";$("upTip").value="";
+ const scroller=$("uploadPanel").querySelector(".upload-scroll");
+ if(scroller)scroller.scrollTop=0;
+}
+let delPending=null;
+function deleteUpload(id){
+ const it=findItem(id);
+ if(!it){toast("没有找到这条资料");return}
+ const isLocal=!!it._local;
+ const action=isLocal?"删除":"隐藏";
+ if(!delPending||delPending.id!==id||Date.now()-delPending.t>3000){
+  delPending={id,t:Date.now()};
+  toast(`再点一次「${action}」确认${isLocal?"移除本地资料":"从本设备隐藏「"+it.title+"」"}`);
+  return;
+ }
+ delPending=null;
+ if(isLocal){
+  const all=getUploads();
+  let idx=all.findIndex(x=>x._id===id);
+  if(idx<0)idx=all.findIndex(x=>uid(x)===id);
+  if(idx>=0){all.splice(idx,1);saveUploads(all)}
+  unhideKey(id);
+  refreshLocal();
+  if($("uploadStatus"))$("uploadStatus").textContent="已删除本地资料："+it.title+"。当前本地资料："+all.length+" 条。";
+  toast("已删除本地资料");
+ }else{
+  hideItem(it);
+  refreshLocal();
+  toast("已在本设备隐藏，同步后也不会再显示");
+ }
+}
+function downloadUploadJson(){
+ const all=getUploads();
+ if(!all.length){toast("还没有提交资料");return}
+ const now=new Date();
+ const p=n=>String(n).padStart(2,"0");
+ const version="2027.01.02."+String(all.length).padStart(2,"0");
+ const items=all.map(({_id,createdAt,_local,...rest})=>rest);
+ const json={version,updatedAt:`${now.getFullYear()}-${p(now.getMonth()+1)}-${p(now.getDate())}`,note:"网页表单上传资料，提交到 GitHub 后可被自动抓取。",items};
+ dl("extra.json",JSON.stringify(json,null,2),"application/json;charset=utf-8");
+}
+
+/* ---------- 事件 ---------- */
+function init(){
+ $("q").addEventListener("input",e=>{kw=e.target.value.trim();$("clearBtn").style.display=kw?"block":"none";render()});
+ $("clearBtn").onclick=()=>{$("q").value="";kw="";$("clearBtn").style.display="none";render()};
+ $("baiduBtn").onclick=()=>App.baiduSearch();
+ $("q").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();if(kw)App.baiduSearch()}});
+ $("list").addEventListener("click",e=>{
+  const btn=e.target.closest("[data-delete-id]");
+  if(btn){e.preventDefault();e.stopPropagation();deleteUpload(btn.dataset.deleteId);}
+ });
+ buildChips();load();
+ // 回到页面自动检查（30分钟缓存后生效）
+ document.addEventListener("visibilitychange",()=>{if(!document.hidden)check(false)});
+}
+function baiduSearch(){const q=($("q").value||"").trim();if(!q){$("q").focus();return}window.open("https://www.baidu.com/s?wd="+encodeURIComponent(q),"_blank","noopener")}
+return{init,setStage,setSub,check,applyUpdate,exportMd,exportTxt,copyAll,downOne,copyOne,baiduSearch,
+ openPanel,closePanel,saveSrc,delSrc,resetCache,openUpload,closeUpload,submitUpload,deleteUpload,downloadUploadJson};
+})();
+App.init();
+</script>
+</body>
+</html>
